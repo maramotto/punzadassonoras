@@ -102,7 +102,7 @@
     {
       "id": "6x06-005",
       "autor": "Harry Vélez Quiñones",
-      "obra": "Perversa monstruosidad. Estrategias de residencia cultural en El cordero carnívoro de AGA",
+      "obra": "Perversa monstruosidad. Estrategias de resistencia cultural en El cordero carnívoro de AGA",
       "parte": "",
       "tipo": "artículo",
       "subtipo": "",
@@ -631,7 +631,7 @@
     {
       "id": "6x06-028",
       "autor": "Harry Vélez Quiñones",
-      "obra": "Perversa monstruosidad. Estrategias de residencia cultural en El cordero carnívoro de AGA",
+      "obra": "Perversa monstruosidad. Estrategias de resistencia cultural en El cordero carnívoro de AGA",
       "parte": "",
       "tipo": "artículo",
       "subtipo": "",
@@ -1021,5 +1021,6 @@
       "datos_nuevos": [],
       "confianza": "alta"
     }
-  ]
+  ],
+  "id": "2026-11-26_un-flechazo-literario-agustin-gomez-arcos"
 }

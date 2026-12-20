@@ -13,15 +13,15 @@ deben quedar acreditadas y las fuentes citadas con claridad.
 
 | | |
 |---|---|
-| Episodios catalogados | **123 de 123** ✅ |
-| Transcripciones | **123 de 123** ✅ (mlx-whisper large-v3 + pyannote 3.1, con hablante) |
-| Referencias extraídas | **703** |
-| Autores distintos | **491** |
-| Enriquecimiento bibliográfico | **272 de 671 filas (41%)** con editorial/año, vía Open Library + Dialnet + MCU. Sobre las 465 filas que sí tienen obra concreta: **58%**. Cifra pendiente de recalcular sobre las 703 filas actuales. |
-| Fuente de las referencias | Mayoritariamente texto (descripciones + newsletter). 5 episodios (6x01, 6x02, 6x03, Glosas 1x10, Glosas 1x11) tienen además extracción completa desde el audio, en `podcast-data/extraccion/`. |
+| Episodios catalogados | **129 de 129** ✅ |
+| Transcripciones | **129 de 129** ✅ (mlx-whisper large-v3 + pyannote 3.1, con hablante) |
+| Menciones extraídas desde el audio | **6.197** |
+| Autores distintos | **1.255** |
+| Enriquecimiento bibliográfico | **272 de 671 filas (41%)** con editorial/año, vía Open Library + Dialnet + MCU. Sobre las 465 filas que sí tienen obra concreta: **58%**. Cifra calculada sobre el `refs_all.json` previo a la extracción completa desde el audio; pendiente de recalcular sobre el total actual. |
+| Fuente de las referencias | **Los 129 episodios** tienen ya extracción completa desde el audio, en `podcast-data/extraccion/` (criterio v2). `refs_all.json` sigue usando además las descripciones oficiales como fuente más corta y curada para la web. |
 | Entregable actual | `Punzadas_Sonoras_referencias.xlsx` (4 pestañas: Referencias, Episodios, Autores, Leyenda) |
 
-Barthes es el eje del podcast: 55 menciones, presente en las cinco temporadas. Ernaux, 20.
+Barthes es el eje del podcast: 812 menciones, presente en las seis temporadas. Ernaux, 240.
 
 ## De dónde sale cada cosa
 

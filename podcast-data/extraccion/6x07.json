@@ -569,7 +569,7 @@
     {
       "id": "6x07-025",
       "autor": "Roland Barthes",
-      "obra": "El Imperio de los Signos",
+      "obra": "El imperio de los signos",
       "parte": "",
       "tipo": "libro",
       "subtipo": "",
@@ -658,5 +658,6 @@
       "datos_nuevos": [],
       "confianza": "alta"
     }
-  ]
+  ],
+  "id": "2026-12-10_acontecimiento-ser-tocado-por-algo"
 }

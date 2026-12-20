@@ -576,3 +576,39 @@
 [17:06:05]   diarizado: 930 turnos en 579s
 [17:06:05]   → ok
 [17:06:05] listo. transcripciones completas: 123/123
+[18:49:48] motor: mlx-whisper (GPU Apple)
+[18:49:48] pendientes: 1 episodios (1.4 h de audio)
+[18:49:48] [1/1] 6x04 — Los ríos: ¿quiénes son tus aguas?
+[19:04:39]   transcrito: 2076 segmentos en 880s
+[19:12:20]   diarizado: 893 turnos en 461s
+[19:12:20]   → ok
+[19:12:20] listo. transcripciones completas: 124/129
+[19:36:57] motor: mlx-whisper (GPU Apple)
+[19:36:57] pendientes: 1 episodios (1.3 h de audio)
+[19:36:57] [1/1] 6x05 — Las manos: cuando mi dedo por descuido…
+[19:49:28]   transcrito: 1560 segmentos en 742s
+[19:56:21]   diarizado: 640 turnos en 413s
+[19:56:21]   → ok
+[19:56:21] listo. transcripciones completas: 125/129
+[20:02:49] motor: mlx-whisper (GPU Apple)
+[20:02:49] pendientes: 1 episodios (0.8 h de audio)
+[20:02:49] [1/1] Glosas 1x12 — Las Glosas: «Erewhon», Samuel Butler
+[20:11:19]   transcrito: 846 segmentos en 503s
+[20:15:56]   diarizado: 381 turnos en 277s
+[20:15:56]   → ok
+[20:15:56] listo. transcripciones completas: 126/129
+[20:16:43] motor: mlx-whisper (GPU Apple)
+[20:16:43] pendientes: 3 episodios (3.6 h de audio)
+[20:16:43] [1/3] 6x06 — Un flechazo literario: Agustín Gómez Arcos
+[20:31:46]   transcrito: 1898 segmentos en 897s
+[20:39:02]   diarizado: 694 turnos en 436s
+[20:39:02]   → ok
+[20:39:02] [2/3] 6x07 — Acontecimiento: ser tocado por algo
+[20:52:20]   transcrito: 1451 segmentos en 795s
+[20:59:01]   diarizado: 682 turnos en 401s
+[20:59:01]   → ok
+[20:59:01] [3/3] Glosas 1x13 — Las Glosas: «Historias de amor», Julia Kristeva
+[21:13:27]   transcrito: 1525 segmentos en 862s
+[21:20:56]   diarizado: 682 turnos en 449s
+[21:20:56]   → ok
+[21:20:56] listo. transcripciones completas: 129/129

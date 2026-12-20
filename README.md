@@ -19,10 +19,10 @@ que se ha citado, leído, visto y discutido a lo largo del podcast.
 
 | | |
 |---|---|
-| Episodios en el catálogo | **118 de 118** — extracción completa |
-| Transcripciones propias | **118 de 118**, con hablante identificado (mlx-whisper large-v3 + pyannote 3.1) |
-| Menciones extraídas desde el audio | **5.874** |
-| Autoras y autores distintos citados | **1.160** |
+| Episodios en el catálogo | **129 de 129** — extracción completa |
+| Transcripciones propias | **129 de 129**, con hablante identificado (mlx-whisper large-v3 + pyannote 3.1) |
+| Menciones extraídas desde el audio | **6.197** |
+| Autoras y autores distintos citados | **1.255** |
 | Web pública | **en producción** en [universopunzadas.com](https://universopunzadas.com) (Astro + React) |
 
 El dato central del proyecto: las descripciones escritas de los episodios solo dan una
@@ -38,7 +38,7 @@ en el propio episodio.
 
 - **Descripciones oficiales** de la playlist de YouTube y del feed RSS público del
   podcast, usadas para contrastar nombres y fechas — nunca para inventar contenido.
-- **Transcripción propia** de los 118 episodios, hecha con `mlx-whisper` (modelo
+- **Transcripción propia** de los 129 episodios, hecha con `mlx-whisper` (modelo
   large-v3) y diarización con `pyannote` 3.1, corriendo en local.
 - **Extracción de referencias** hecha leyendo la transcripción entera de cada episodio,
   con un criterio explícito y verificable: cada dato tiene que poder señalarse con una
