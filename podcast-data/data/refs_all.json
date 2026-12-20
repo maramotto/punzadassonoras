@@ -7999,5 +7999,385 @@
   ],
   "notas_episodio": "Alta como episodio nuevo el 2026-10-27, vía scripts/17_nuevo_episodio.py (comando alta). Extracción completa desde el audio en podcast-data/extraccion/Glosas 1x11.json (28 menciones, criterio v2). Grabado en directo en el Festival Irreconciliables (Festival Internacional de Poesía de Málaga); no está en YouTube, por eso url_youtube queda vacío y la numeración es la siguiente por orden cronológico tras Glosas 1x10.",
   "id": "2026-10-22_las-glosas-hogaza-de-mi-pan-agua-que-corres-jinete-cabalgando-cebra-sola"
+ },
+ {
+  "clave": "hoSJhNrCxlI",
+  "serie": "Punzadas Sonoras",
+  "temporada": 6,
+  "codigo": "6x04",
+  "titulo": "Los ríos: ¿quiénes son tus aguas?",
+  "fecha": "2026-10-29",
+  "duracion_s": 5067,
+  "descripcion": "Inés y Paula piensan en este episodio sobre los ríos. Proponen un cambio de mirada hacia la idea de que los ríos están vivos, reimaginando el mundo desde estas coordenadas. Para ello acuden a cosmovisiones indígenas y a las historias de tres ríos concretos que Rob Macfarlane cuenta en su libro «¿Están vivos los ríos?». Piensan así acerca de los derechos, el lenguaje, la historia y memoria de los ríos dialogando con la película documental «Derek vs Derek» de James Dawson, el libro «Palabras para amar el planeta. Diccionario ilustrado de paisajes, emociones y posibilidades» de Ella Frances Sanders, el artículo «What is a river? J. Scott´s reverberations toward a new theory of waterland» de Luisa Cortesi, los mapas del río Misisipi de Harold Fisk, el artículo «La memoria del agua: el agua es río y el río es memoria» de Sofía Astelarra, la novela «La sed se va con el río» de Andrea Mejía y el documental de RTVE titulado «Los Ríos» de 1975. Queridx oyente: ¿quiénes son tus aguas?",
+  "url_youtube": "https://www.youtube.com/watch?v=hoSJhNrCxlI",
+  "url_spotify": "https://open.spotify.com/show/444xAKuV4A4WUlSXqyl51P",
+  "url_audio": "https://traffic.megaphone.fm/PMSL3125517712.mp3",
+  "tiene_transcripcion": true,
+  "fuente_datos": "descripción de YouTube",
+  "orden": [
+   6,
+   4
+  ],
+  "tags": [
+   "Ecología y crisis climática",
+   "Naturaleza y elementos",
+   "Colonialismo y poscolonialismo",
+   "Memoria e historia",
+   "Lenguaje y escritura"
+  ],
+  "tags_originales": [],
+  "refs": [
+   {
+    "autor": "Robert Macfarlane",
+    "obra": "¿Están vivos los ríos?",
+    "tipo": "libro"
+   },
+   {
+    "autor": "James Dawson",
+    "obra": "Derek vs Derek",
+    "tipo": "documental"
+   },
+   {
+    "autor": "Ella Frances Sanders",
+    "obra": "Palabras para amar el planeta. Diccionario ilustrado de paisajes, emociones y posibilidades",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Luisa Cortesi",
+    "obra": "What is a river? J. Scott's reverberations toward a new theory of waterland",
+    "tipo": "artículo"
+   },
+   {
+    "autor": "Harold Fisk",
+    "obra": "",
+    "tipo": "autor mencionado"
+   },
+   {
+    "autor": "Sofía Astelarra",
+    "obra": "La memoria del agua: el agua es río y el río es memoria",
+    "tipo": "artículo"
+   },
+   {
+    "autor": "Andrea Mejía",
+    "obra": "La sed se va con el río",
+    "tipo": "libro"
+   },
+   {
+    "autor": "RTVE",
+    "obra": "Los Ríos",
+    "tipo": "documental"
+   }
+  ],
+  "notas_episodio": "Alta como episodio nuevo el 2026-12-19, vía scripts/17_nuevo_episodio.py (comando alta). Extracción completa desde el audio en podcast-data/extraccion/6x04.json (49 menciones, criterio v2).",
+  "id": "2026-10-29_los-rios-quienes-son-tus-aguas"
+ },
+ {
+  "clave": "bFbBVuummKU",
+  "serie": "Punzadas Sonoras",
+  "temporada": 6,
+  "codigo": "6x05",
+  "titulo": "Las manos: cuando mi dedo por descuido…",
+  "fecha": "2026-11-12",
+  "duracion_s": 4619,
+  "descripcion": "Paula e Inés hablan de las manos y sus potencialidades. A través de distintas lecturas, reflexionan sobre las posibilidades de lo táctil y la importancia de las manos. Comienzan con «La manera. Breve historia sensorial de una mano», de Natalia Romero (Acantilado) y la figura «Contactos», de «Fragmentos de un discurso amoroso» para preguntarse cómo leemos un gesto, cómo leemos la intencionalidad del acto de tocar. Después hablan de tres «tipos de manos»: manos que escriben, con el texto «Variaciones de la escritura», de Barthes; manos que cuidan, con «La guardia infinita: crónica de una enfermera en tiempos de pandemia», de Natalia Bonillo y Álex Zahinos (Barlin) y «Cuerpos medievales», de Jack Hartnell (Abada); y manos invisibles, con «La revuelta de los copistas. Cómo el conocimiento perdió el juicio», de Xavier Nueno (Premio Anagrama de Ensayo 2026). De la mano (jeje) de estos textos, las chicas se preguntan por la domesticación de la escritura, la dificultad de sostener los cuidados y el tacto en una situación límite y qué ha sido de las manos invisibles que han ordenado y catalogado nuestro conocimiento durante siglos.",
+  "url_youtube": "https://www.youtube.com/watch?v=bFbBVuummKU",
+  "url_spotify": "https://open.spotify.com/show/444xAKuV4A4WUlSXqyl51P",
+  "url_audio": "https://traffic.megaphone.fm/PMSL1078551058.mp3",
+  "tiene_transcripcion": true,
+  "fuente_datos": "descripción de YouTube",
+  "orden": [
+   6,
+   5
+  ],
+  "tags": [
+   "Cuerpo y mirada",
+   "Capitalismo, trabajo y economía",
+   "Lenguaje y escritura",
+   "Medios, redes e internet",
+   "Feminismo y género"
+  ],
+  "tags_originales": [],
+  "refs": [
+   {
+    "autor": "Natalia Romero",
+    "obra": "La manera. Breve historia sensorial de una mano",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Roland Barthes",
+    "obra": "Fragmentos de un discurso amoroso",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Roland Barthes",
+    "obra": "Variaciones de la escritura",
+    "tipo": "artículo"
+   },
+   {
+    "autor": "Natalia Bonillo y Álex Zahinos",
+    "obra": "La guardia infinita: crónica de una enfermera en tiempos de pandemia",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Jack Hartnell",
+    "obra": "Cuerpos medievales",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Xavier Nueno",
+    "obra": "La revuelta de los copistas. Cómo el conocimiento perdió el juicio",
+    "tipo": "libro"
+   }
+  ],
+  "notas_episodio": "Alta como episodio nuevo el 2026-12-19, vía scripts/17_nuevo_episodio.py (comando alta). Extracción completa desde el audio en podcast-data/extraccion/6x05.json (30 menciones, criterio v2). La autora de «La manera» se llama Noelia Romero en el audio, repetido con claridad varias veces; la descripción oficial la nombra Natalia Romero, grafía que se mantiene aquí en «refs» por venir de la descripción. Lo mismo pasa con «Variaciones de la escritura» de Barthes, que en el audio y en 1x08.json es «Variaciones sobre la escritura».",
+  "id": "2026-11-12_las-manos-cuando-mi-dedo-por-descuido"
+ },
+ {
+  "clave": "DcFP982DWCQ",
+  "serie": "Punzadas Sonoras",
+  "temporada": 6,
+  "codigo": "6x06",
+  "titulo": "Un flechazo literario: Agustín Gómez Arcos",
+  "fecha": "2026-11-26",
+  "duracion_s": 4544,
+  "descripcion": "Inés y Paula dedican este episodio a un escritor que han descubierto hace relativamente poco y que les ha deslumbrado: Agustín Gómez Arcos, editado en España por la editorial Cabaret Voltaire. Basándose en la lectura de la llamada «Trilogía de posguerra» («El cordero carnívoro», «María República», «Ana no») y de la obra de teatro «Los gatos», las chicas se hacen tres preguntas: ¿quién es Agustín Gómez Arcos? ¿Qué hace en su proyecto de escritura? ¿Cómo lo hace? Con este episodio quieren contribuir a, como dice Diana Castilleja, «hacer justicia a un silencio largamente prolongado» sobre Gómez Arcos. Hablan de su vida atravesada por la censura y el exilio, su elección del francés como lengua en la que escribir sus obras; de su voluntad de transgresión; de cómo sus textos de repente «levantan el vuelo» hacia lo grotesco y lo alegórico. A través de todas estas cuestiones reflexionan sobre la relación entre historia y ficción, sobre las deformaciones de Gómez Arcos, sobre cómo muestra la violencia del franquismo en los cuerpos de los personajes. En definitiva: sobre la convivencia con lo monstruoso.\n\nBibliografía sobre Gómez Arcos:\n\n«Negación y rebeldía. El exilio en AGA», Diana Castilleja.\n\n«Apuntes para una lectura de Ana no», Brigitte Vasallo.\n\n«Un hombre libre», Antonio Duque.\n\nEntrevista de Sharon G. Feldman en Nueva York (mayo 1990).\n\n«La narrativa francófona de AGA a través de cuatro novelas», Manuel Jesús Alacid García (tesis doctoral).\n\n«Agustín Gómez-Arcos o El viaje del drama a la novela: obras teatrales en español y versiones narrativas en francés», Francisco Salvador García-Quiñonero (tesis doctoral).\n\nDocumental «Un hombre libre», de Laura Hojman.\n\n«Perversa monstruosidad: estrategias de residencia cultural en El cordero carnívoro de AGA», Harry Vélez Quiñones.\n\n«Alegorías de la disidencia. El teatro de AGA», Sharon G. Feldman.\n\n«La España infecta: lo grotesco en los álbumes de guerra y los dibujos republicanos», Inés Escudero Gruber.\n\nPodcast recomendado:\n\nSimulacro",
+  "url_youtube": "https://www.youtube.com/watch?v=DcFP982DWCQ",
+  "url_spotify": "https://open.spotify.com/show/444xAKuV4A4WUlSXqyl51P",
+  "url_audio": "https://traffic.megaphone.fm/PMSL2602112438.mp3",
+  "tiene_transcripcion": true,
+  "fuente_datos": "descripción de YouTube",
+  "orden": [
+   6,
+   6
+  ],
+  "tags": [
+   "Sexualidad y disidencia sexual",
+   "Cuerpo y mirada",
+   "Memoria e historia",
+   "Familia y maternidad",
+   "Monográfico de autor/a"
+  ],
+  "tags_originales": [],
+  "refs": [
+   {
+    "autor": "Agustín Gómez Arcos",
+    "obra": "El cordero carnívoro",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Agustín Gómez Arcos",
+    "obra": "María República",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Agustín Gómez Arcos",
+    "obra": "Ana no",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Agustín Gómez Arcos",
+    "obra": "Los gatos",
+    "tipo": "obra de teatro"
+   },
+   {
+    "autor": "Diana Castilleja",
+    "obra": "Negación y rebeldía. El exilio en AGA",
+    "tipo": "artículo"
+   },
+   {
+    "autor": "Brigitte Vasallo",
+    "obra": "Apuntes para una lectura de Ana no",
+    "tipo": "artículo"
+   },
+   {
+    "autor": "Antonio Duque",
+    "obra": "Un hombre libre",
+    "tipo": "ensayo"
+   },
+   {
+    "autor": "Sharon G. Feldman",
+    "obra": "Entrevista en Nueva York (mayo 1990)",
+    "tipo": "entrevista"
+   },
+   {
+    "autor": "Manuel Jesús Alacid García",
+    "obra": "La narrativa francófona de AGA a través de cuatro novelas",
+    "tipo": "tesis doctoral"
+   },
+   {
+    "autor": "Francisco Salvador García-Quiñonero",
+    "obra": "Agustín Gómez-Arcos o El viaje del drama a la novela: obras teatrales en español y versiones narrativas en francés",
+    "tipo": "tesis doctoral"
+   },
+   {
+    "autor": "Laura Hojman",
+    "obra": "Un hombre libre",
+    "tipo": "documental"
+   },
+   {
+    "autor": "Harry Vélez Quiñones",
+    "obra": "Perversa monstruosidad: estrategias de resistencia cultural en El cordero carnívoro de AGA",
+    "tipo": "artículo"
+   },
+   {
+    "autor": "Sharon G. Feldman",
+    "obra": "Alegorías de la disidencia. El teatro de AGA",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Inés Escudero Gruber",
+    "obra": "La España infecta: lo grotesco en los álbumes de guerra y los dibujos republicanos",
+    "tipo": "artículo"
+   },
+   {
+    "autor": "Julio Rojas",
+    "obra": "Simulacro",
+    "tipo": "podcast"
+   }
+  ],
+  "notas_episodio": "Alta como episodio nuevo el 2026-12-19, vía scripts/17_nuevo_episodio.py (comando alta). Extracción completa desde el audio en podcast-data/extraccion/6x06.json (44 menciones, criterio v2).",
+  "id": "2026-11-26_un-flechazo-literario-agustin-gomez-arcos"
+ },
+ {
+  "clave": "wfEPuGuv1UE",
+  "serie": "Punzadas Sonoras",
+  "temporada": 6,
+  "codigo": "6x07",
+  "titulo": "Acontecimiento: ser tocado por algo",
+  "fecha": "2026-12-10",
+  "duracion_s": 4114,
+  "descripcion": "Paula e Inés abordan el concepto de «acontecimiento» y lanzan algunas preguntas: ¿se puede definir un acontecimiento? ¿Podemos «decir» el acontecimiento? ¿Puede el lenguaje atrapar lo-que-acontece? Las chicas parten de algunas reflexiones generales del filósofo Slavoj Žižek en su libro «Acontecimiento», recurren a Barthes en la figura «Novela / Drama» y luego se detienen en el poemario «Matar a Platón», de Chantal Maillard. A partir del análisis de este poema exploran la dimensión colectiva del acontecimiento: ¿cómo reaccionamos cuando sucede algo terrible frente a nuestros ojos? ¿Qué tiene que ver el acontecimiento con nuestra relación con los otros? Para esto, recurren a su propia lectura del texto y al artículo «El acontecimiento deleuziano en la obra de Enrique Metinides y Chantal Maillard», de David Domínguez Escalona. Después, las chicas proponen maneras de decir el acontecimiento con la novela «La singularidad», de Balsam Karam; «El acontecimiento», de Annie Ernaux y las fotografías de Enrique Metinides. Finalmente se preguntan si el lenguaje poético y artístico es la manera de representar el acontecimiento y ponen el ejemplo de la reflexión de Barthes en torno a los haikus en su libro «La preparación de la novela».",
+  "url_youtube": "https://www.youtube.com/watch?v=wfEPuGuv1UE",
+  "url_spotify": "https://open.spotify.com/show/444xAKuV4A4WUlSXqyl51P",
+  "url_audio": "https://traffic.megaphone.fm/PMSL2001874794.mp3",
+  "tiene_transcripcion": true,
+  "fuente_datos": "descripción de YouTube",
+  "orden": [
+   6,
+   7
+  ],
+  "tags": [
+   "Filosofía y epistemología",
+   "Existencia y contingencia",
+   "Violencia y daño",
+   "Lenguaje y escritura",
+   "Narración, ficción y autoficción"
+  ],
+  "tags_originales": [],
+  "refs": [
+   {
+    "autor": "Slavoj Žižek",
+    "obra": "Acontecimiento",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Roland Barthes",
+    "obra": "Fragmentos de un discurso amoroso",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Chantal Maillard",
+    "obra": "Matar a Platón",
+    "tipo": "libro"
+   },
+   {
+    "autor": "David Domínguez Escalona",
+    "obra": "El acontecimiento deleuziano en la obra de Enrique Metinides y Chantal Maillard",
+    "tipo": "artículo"
+   },
+   {
+    "autor": "Balsam Karam",
+    "obra": "La singularidad",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Annie Ernaux",
+    "obra": "El acontecimiento",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Enrique Metinides",
+    "obra": "",
+    "tipo": "autor mencionado"
+   },
+   {
+    "autor": "Roland Barthes",
+    "obra": "La preparación de la novela",
+    "tipo": "libro"
+   }
+  ],
+  "notas_episodio": "Alta como episodio nuevo el 2026-12-19, vía scripts/17_nuevo_episodio.py (comando alta). Extracción completa desde el audio en podcast-data/extraccion/6x07.json (28 menciones, criterio v2).",
+  "id": "2026-12-10_acontecimiento-ser-tocado-por-algo"
+ },
+ {
+  "clave": "Glosas 1x12",
+  "serie": "Las Glosas",
+  "temporada": null,
+  "codigo": "Glosas 1x12",
+  "titulo": "Las Glosas: «Erewhon», Samuel Butler",
+  "fecha": "2026-11-19",
+  "duracion_s": 2808,
+  "descripcion": "En este episodio de Las Glosas, Paula e Inés analizan los capítulos 23 y 24 de la novela victoriana «Erewhon» de Samuel Butler. Andrea García, profesora e investigadora de la UOC, nos propuso este texto porque es importante en su investigación sobre ficciones en torno a la comunicación entre inteligencias artificiales. Este episodio es posible gracias a la colaboración con la UOC.",
+  "url_youtube": "",
+  "url_spotify": "https://open.spotify.com/show/444xAKuV4A4WUlSXqyl51P",
+  "url_audio": "https://traffic.megaphone.fm/PMSL4685027855.mp3",
+  "tiene_transcripcion": true,
+  "fuente_datos": "feed RSS (fuera de la playlist)",
+  "orden": [
+   9,
+   12
+  ],
+  "tags": [
+   "Medios, redes e internet",
+   "Literatura y lectura",
+   "Filosofía y epistemología",
+   "Monográfico de autor/a"
+  ],
+  "tags_originales": [],
+  "refs": [
+   {
+    "autor": "Samuel Butler",
+    "obra": "Erewhon",
+    "tipo": "libro"
+   }
+  ],
+  "notas_episodio": "Alta como episodio nuevo el 2026-12-19, vía scripts/17_nuevo_episodio.py (comando alta). Extracción completa desde el audio en podcast-data/extraccion/Glosas 1x12.json (12 menciones, criterio v2). Episodio hecho en colaboración con la UOC, con la participación de la investigadora Andrea García, que propuso el texto y aporta tres audios a lo largo de la glosa.",
+  "id": "2026-11-19_las-glosas-erewhon-samuel-butler"
+ },
+ {
+  "clave": "Glosas 1x13",
+  "serie": "Las Glosas",
+  "temporada": null,
+  "codigo": "Glosas 1x13",
+  "titulo": "Las Glosas: «Historias de amor», Julia Kristeva",
+  "fecha": "2026-12-17",
+  "duracion_s": 4171,
+  "descripcion": "En este episodio en vivo de Las Glosas desde el Instituto Francés de Madrid, Paula e Inés glosan «Historias de amor», de Julia Kristeva, reeditado ahora por Siglo XXI, que colabora en el episodio.",
+  "url_youtube": "",
+  "url_spotify": "https://open.spotify.com/show/444xAKuV4A4WUlSXqyl51P",
+  "url_audio": "https://traffic.megaphone.fm/PMSL3076556464.mp3",
+  "tiene_transcripcion": true,
+  "fuente_datos": "feed RSS (fuera de la playlist)",
+  "orden": [
+   9,
+   13
+  ],
+  "tags": [
+   "Amor y vínculos afectivos",
+   "Lenguaje y escritura",
+   "Identidad y clase social",
+   "Filosofía y epistemología",
+   "Monográfico de autor/a"
+  ],
+  "tags_originales": [],
+  "refs": [
+   {
+    "autor": "Julia Kristeva",
+    "obra": "Historias de amor",
+    "tipo": "libro"
+   }
+  ],
+  "notas_episodio": "Alta como episodio nuevo el 2026-12-19, vía scripts/17_nuevo_episodio.py (comando alta). Extracción completa desde el audio en podcast-data/extraccion/Glosas 1x13.json (23 menciones, criterio v2). Grabado en directo en el Institut Français de Madrid.",
+  "id": "2026-12-17_las-glosas-historias-de-amor-julia-kristeva"
  }
 ]

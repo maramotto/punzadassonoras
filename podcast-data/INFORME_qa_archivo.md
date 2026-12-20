@@ -1,15 +1,21 @@
 # Informe de QA del archivo
 
-Generado por `15_qa_archivo.py` sobre 123 episodios y 6011 menciones. Solo diagnostico: no se ha corregido nada automaticamente.
+Generado por `15_qa_archivo.py` sobre 129 episodios y 6197 menciones. Solo diagnostico: no se ha corregido nada automaticamente.
 ## 1. Titulos de obra que normalizados coinciden pero se escriben distinto
 Mismo titulo (sin mayusculas/tildes/puntuacion) escrito de mas de una forma. Decide cual variante se queda; el resto hay que fundirlas.
 
-Ninguno encontrado.
+**el cordero carnivoro**
+- 11 mencion(es) — 'El Cordero Carnívoro'
+- 1 mencion(es) — 'El cordero carnívoro'
 
-Total de grupos con variantes: 0
+Total de grupos con variantes: 1
 
 ## 2. Obras atribuidas a mas de una autoria
 Mismo titulo normalizado con mas de un autor distinto. Puede ser una atribucion cruzada real (error) o dos obras homonimas de autoras distintas: hay que mirar caso a caso. Ordenado por numero total de menciones.
+
+**la novia grulla** (29 menciones)
+- 28 mencion(es) — C. J. Hauser
+- 1 mencion(es) — C.J. Hauser
 
 **un amor** (15 menciones)
 - 11 mencion(es) — Sara Mesa
@@ -79,6 +85,10 @@ Mismo titulo normalizado con mas de un autor distinto. Puede ser una atribucion 
 - 5 mencion(es) — Colm Bairéad
 - 1 mencion(es) — Claire Keegan
 
+**un hombre libre** (6 menciones)
+- 5 mencion(es) — Laura Ochman
+- 1 mencion(es) — Laura Hojman
+
 **el libro de la almohada** (5 menciones)
 - 3 mencion(es) — Sei Shōnagon
 - 1 mencion(es) — Jorge Luis Borges
@@ -110,6 +120,10 @@ Mismo titulo normalizado con mas de un autor distinto. Puede ser una atribucion 
 **un surco en el aire** (5 menciones)
 - 4 mencion(es) — Jorge Larrosa
 - 1 mencion(es) — Beatriz Aparici
+
+**la narrativa francofona de agustin gomez arcos a traves de cuatro novelas** (5 menciones)
+- 3 mencion(es) — Jesús Alacid
+- 2 mencion(es) — Manuel Jesús Alacid García
 
 **vita y virginia** (4 menciones)
 - 2 mencion(es) — Vita Sackville-West
@@ -197,12 +211,12 @@ Mismo titulo normalizado con mas de un autor distinto. Puede ser una atribucion 
 - 1 mencion(es) — Jane Austen
 - 1 mencion(es) — Ang Lee
 
-Total de obras con autoria en conflicto: 44
+Total de obras con autoria en conflicto: 47
 
 ## 3. Menciones con autor "sin determinar"
-Total: 276. Agrupadas por obra para ver cuales se pueden completar a mano y cuales quedan fuera de rankings de autoria.
+Total: 299. Agrupadas por obra para ver cuales se pueden completar a mano y cuales quedan fuera de rankings de autoria.
 
-**(sin obra)** (93)
+**(sin obra)** (101)
 - Glosas 1x02: 'esto también nos lo contaba Jorge Richman'
 - Glosas 1x02: 'o sea, recuerdo un artículo'
 - Glosas 1x05: 'Seguro que habéis visto a muchos energúmenos diciendo con ironía si ahora había que firmar un contrato antes de follar p…'
@@ -296,6 +310,14 @@ Total: 276. Agrupadas por obra para ver cuales se pueden completar a mano y cual
 - 5x14: 'que creo que le pasa a mucha gente'
 - 6x01: 'antes de ser empleo salario o productividad, el trabajo fue gesto, mano que talla cuerpo que cultiva, voz que enseña cui…'
 - 6x02: 'San Sebastián es el santo queer, el santo gay'
+- 6x04: 'os quiero recomendar esta información que encontré en un artículo del Salto, que amo al Salto, donde explican quién fue …'
+- 6x05: 'No vamos a hablar de mujeres sosteniendo bebés, porque eso ya lo sabemos que...'
+- 6x05: 'quiero reivindicar el trabajo de la es que no voy a poder citarle, lo siento mucho no sé su nombre, la periodista que le…'
+- 6x06: 'antes de irse escribe una carta a Manuel Fraga Iribarne, en ese momento ministro de Información y Turismo, en la que exp…'
+- 6x06: 'Agustín se alejó de la concepción esteticista del arte, o sea, estaba bastante en contra de esto del arte por el arte'
+- 6x06: 'el experimento mental de Mary la neurocientífica que está encerrada en un'
+- 6x07: 'este programa de Españoles por el Mundo'
+- Glosas 1x13: 'que dicen, no, yo estoy en un proceso personal de transformación'
 
 **101 formas de expresar amor** (4)
 - 1x11: 'Y el segundo es mi favorito Que es 101 formas'
@@ -432,6 +454,10 @@ Total: 276. Agrupadas por obra para ver cuales se pueden completar a mano y cual
 **Mindhunter** (2)
 - 5x09: 'Que es Mindhunter.'
 - 5x13: 'con Mindhunter y todos estos ejemplos de la exploración de la psique de un asesino en serio,'
+
+**Los Ríos** (2)
+- 6x04: 'Entonces yo me metí a RTV Play y encontré esta serie documental con episodios de media hora sobre los ríos.'
+- 6x04: 'nos ha perjudicado la verdad el pantano, porque nos han quitado las tierras por poco dinero, ya no se puede cultivar'
 
 **Los hombres del GEO** (1)
 - 1x11: 'Que nos gusta son los GEO Los GEO están muy bien, tenéis que ver la serie'
@@ -742,14 +768,53 @@ Total: 276. Agrupadas por obra para ver cuales se pueden completar a mano y cual
 **The Rest is History** (1)
 - 6x03: 'escucho mucho un podcast que se llama The Rest is History que está en inglés'
 
+**Un poeta** (1)
+- 6x04: 'me parezco la chica de la escena de un poeta la película colombiana brillante'
+
+**Aquí nunca pasó nada. La Rioja 1936** (1)
+- 6x04: 'un libro que se llama Aquí nunca pasó nada, que es La Rioja 1936, que no me acuerdo del autor'
+
+**Niña Pájaro Glaciar** (1)
+- 6x04: 'estoy pensando también en esta otra escritora colombiana que tiene, es que no lo hemos leído todavía, Niña Pájaro Glacia…'
+
+**Tendrán mi río** (1)
+- 6x04: 'ya hablamos en su momento de Tendrán mi río'
+
+**Memoria del agua** (1)
+- 6x04: 'también hay un libro en pepitas que es algo así como Memoria del agua'
+
+**The Pit** (1)
+- 6x05: 'Yo me sentía un poco como en The Pit'
+
+**El acontecimiento** (1)
+- 6x07: 'de hecho, este libro se llevó al cine y recuerdo estaba justo pensando en la peli'
+
 **Glosas Emilianenses** (1)
 - Glosas 1x10: 'la referencia un poco de este nombre viene de las glosas emilianenses, de San Villán de la Cogolla'
 
 **Escritores españoles exiliados en Francia** (1)
 - Glosas 1x10: 'Escritores españoles exiliados en Francia. Agustín Gómez Arcos.'
 
+**The Drama** (1)
+- Glosas 1x13: 'habéis visto la peli de drama? que sale de Zendaya'
+
+**El padrino** (1)
+- Glosas 1x13: 'les dije a mis padres, vamos a ver el padrino'
+
+**Star Wars** (1)
+- Glosas 1x13: 'me puso Star Wars por primera vez'
+
+**Call Me by Your Name** (1)
+- Glosas 1x13: 'esto me pasó a mí mucho con Elio de Call Me By Your Name'
+
+**Fleabag** (1)
+- Glosas 1x13: 'hemos pensado en Fleabag y en Normal People'
+
+**Normal People** (1)
+- Glosas 1x13: 'en Normal People me ha recordado mucho el personaje de Connell'
+
 ## 4. Menciones con confianza "baja"
-Total: 104.
+Total: 107.
 - **1x01** [14:31] Roland Barthes — *(sin obra)* — 'pues a Barney, como todos los días'
 - **1x05** [24:09] Blanca Junyent — *La princesa, sois vos* — 'nos va a leer un fragmento de un libro que se llama La princesa, sois vos de Blanca Jung Vidal que es un librito pequeño que mi librero favorito los libreros con su magia me recomendó'
 - **1x05** [33:12] Chanya Button — *Vita y Virginia* — 'vengo a recomendaros la lindísima película de Vita y Virginia sobre la historia de amor que hubo en el Londres de los años 20 entre estas dos increíbles escritoras'
@@ -848,6 +913,9 @@ Total: 104.
 - **5x20** [10:28] Estela Sanchis — *(sin obra)* — 'de Estela Sánchez'
 - **5x20** [46:58] Lucía Sobral Soya — *Come las flores* — 'y Come las flores de Lucía Soya.'
 - **5x22** [45:50] Beatriz Sarlo — *(sin obra)* — 'y de hecho no he leído este libro, que me gustaría mucho leerlo, el de Beatriz Charlo sobre Borges también.'
+- **6x04** [28:18] Juvan Aves — *(sin obra)* — 'los niños nacen animistas y luego pierden ese poder, o más bien se lo quitan. No soy historiador, pero ¿qué demonios le ha pasado al mundo?'
+- **6x04** [01:14:40] sin determinar — *Memoria del agua* — 'también hay un libro en pepitas que es algo así como Memoria del agua'
+- **6x06** [45:37] Peréñ — *(sin obra)* — 'hemos leído a un autor que es, no sé cómo se dice este apellido, pero Peréñ'
 - **Glosas 1x05** [34:47] Universidad Oberta de Cataluña — *(sin obra)* — 'Yo leí, por ejemplo, uno de la UOC, de la Universidad Oberta de Cataluña, que estaba en su propia web, que hablaba de un poco el mar con el que está en España legalmente.'
 - **Glosas 1x05** [34:47] sin determinar — *(sin obra)* — 'También leí uno de unas chicas de Ecuador que hablaban de ellos, los dejaremos por ahí.'
 - **Glosas 1x06** [07:00] Fina Miralles — *(sin obra)* — 'como Remedios Varo, Pina Baus, Leonora Carrington, me hizo mucha ilusión ver los cuadros allí, Picasso Finamiralles y también autores'
@@ -858,20 +926,20 @@ Total: 104.
 ## 5. Nombres de autoria muy parecidos entre si
 Comparados solo dentro del mismo grupo de letra inicial (normalizada), asi que no detecta deformaciones que cambien la primera letra. Distancia de edicion pequena entre nombres normalizados; suele ser la misma persona transcrita de dos formas.
 - (distancia 1) 'Mirta Dermisache' / 'Mirtha Dermisache'
-- (distancia 1) 'Rafael Andúgar Sousa' / 'Rafael Andújar Sousa'
 - (distancia 1) 'Laurence Joseph' / 'Lawrence Joseph'
+- (distancia 1) 'Simone Veil' / 'Simone Weil'
+- (distancia 1) 'Rafael Andúgar Sousa' / 'Rafael Andújar Sousa'
 - (distancia 1) 'Marta Nussbaum' / 'Martha Nussbaum'
 - (distancia 1) 'Dahlia de la Cerda' / 'Dalia de la Cerda'
 - (distancia 1) 'Lidia Feito' / 'Lydia Feito'
 - (distancia 1) 'Ana Pacheco' / 'Anna Pacheco'
-- (distancia 1) 'Simone Veil' / 'Simone Weil'
+- (distancia 2) 'Amaral' / 'Amaya'
+- (distancia 2) 'Marta' / 'Maya'
+- (distancia 2) 'Tomás Pollán' / 'Tomás Poyán'
+- (distancia 2) 'ALIZZZ' / 'Aliz'
+- (distancia 2) 'Eduardo Said' / 'Edward Said'
 - (distancia 2) 'Denise Riley' / 'Dennis Riley'
 - (distancia 2) 'Raina Fisher-Quann' / 'Rayne Fisher-Quann'
-- (distancia 2) 'Eduardo Said' / 'Edward Said'
-- (distancia 2) 'Amaral' / 'Amaya'
-- (distancia 2) 'ALIZZZ' / 'Aliz'
-- (distancia 2) 'Tomás Pollán' / 'Tomás Poyán'
-- (distancia 2) 'Marta' / 'Maya'
 - (distancia 2) 'Paul Ricoeur' / 'Paul Ricœur'
 
 Total de parejas sospechosas: 16

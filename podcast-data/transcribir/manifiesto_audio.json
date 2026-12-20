@@ -1228,5 +1228,65 @@
   "duracion_s": 3852,
   "slug": "2026-10-22_Glosas 1x11",
   "id": "2026-10-22_las-glosas-hogaza-de-mi-pan-agua-que-corres-jinete-cabalgando-cebra-sola"
+ },
+ {
+  "codigo": "6x04",
+  "titulo": "Los ríos: ¿quiénes son tus aguas?",
+  "fecha": "2026-10-29",
+  "video_id": "hoSJhNrCxlI",
+  "url_audio": "https://traffic.megaphone.fm/PMSL3125517712.mp3",
+  "duracion_s": 5067,
+  "slug": "2026-10-29_6x04",
+  "id": "2026-10-29_los-rios-quienes-son-tus-aguas"
+ },
+ {
+  "codigo": "6x05",
+  "titulo": "Las manos: cuando mi dedo por descuido…",
+  "fecha": "2026-11-12",
+  "video_id": "bFbBVuummKU",
+  "url_audio": "https://traffic.megaphone.fm/PMSL1078551058.mp3",
+  "duracion_s": 4619,
+  "slug": "2026-11-12_6x05",
+  "id": "2026-11-12_las-manos-cuando-mi-dedo-por-descuido"
+ },
+ {
+  "codigo": "Glosas 1x12",
+  "titulo": "Las Glosas: «Erewhon», Samuel Butler",
+  "fecha": "2026-11-19",
+  "video_id": "",
+  "url_audio": "https://traffic.megaphone.fm/PMSL4685027855.mp3",
+  "duracion_s": 2808,
+  "slug": "2026-11-19_Glosas 1x12",
+  "id": "2026-11-19_las-glosas-erewhon-samuel-butler"
+ },
+ {
+  "codigo": "6x06",
+  "titulo": "Un flechazo literario: Agustín Gómez Arcos",
+  "fecha": "2026-11-26",
+  "video_id": "DcFP982DWCQ",
+  "url_audio": "https://traffic.megaphone.fm/PMSL2602112438.mp3",
+  "duracion_s": 4544,
+  "slug": "2026-11-26_6x06",
+  "id": "2026-11-26_un-flechazo-literario-agustin-gomez-arcos"
+ },
+ {
+  "codigo": "6x07",
+  "titulo": "Acontecimiento: ser tocado por algo",
+  "fecha": "2026-12-10",
+  "video_id": "wfEPuGuv1UE",
+  "url_audio": "https://traffic.megaphone.fm/PMSL2001874794.mp3",
+  "duracion_s": 4114,
+  "slug": "2026-12-10_6x07",
+  "id": "2026-12-10_acontecimiento-ser-tocado-por-algo"
+ },
+ {
+  "codigo": "Glosas 1x13",
+  "titulo": "Las Glosas: «Historias de amor», Julia Kristeva",
+  "fecha": "2026-12-17",
+  "video_id": "",
+  "url_audio": "https://traffic.megaphone.fm/PMSL3076556464.mp3",
+  "duracion_s": 4171,
+  "slug": "2026-12-17_Glosas 1x13",
+  "id": "2026-12-17_las-glosas-historias-de-amor-julia-kristeva"
  }
 ]
