@@ -13,12 +13,12 @@ deben quedar acreditadas y las fuentes citadas con claridad.
 
 | | |
 |---|---|
-| Episodios catalogados | **129 de 129** ✅ |
-| Transcripciones | **129 de 129** ✅ (mlx-whisper large-v3 + pyannote 3.1, con hablante) |
-| Menciones extraídas desde el audio | **6.197** |
-| Autores distintos | **1.255** |
+| Episodios catalogados | **130 de 130** ✅ |
+| Transcripciones | **130 de 130** ✅ (mlx-whisper large-v3 + pyannote 3.1, con hablante) |
+| Menciones extraídas desde el audio | **6.218** |
+| Autores distintos | **1.268** |
 | Enriquecimiento bibliográfico | **272 de 671 filas (41%)** con editorial/año, vía Open Library + Dialnet + MCU. Sobre las 465 filas que sí tienen obra concreta: **58%**. Cifra calculada sobre el `refs_all.json` previo a la extracción completa desde el audio; pendiente de recalcular sobre el total actual. |
-| Fuente de las referencias | **Los 129 episodios** tienen ya extracción completa desde el audio, en `podcast-data/extraccion/` (criterio v2). `refs_all.json` sigue usando además las descripciones oficiales como fuente más corta y curada para la web. |
+| Fuente de las referencias | **Los 130 episodios** tienen ya extracción completa desde el audio, en `podcast-data/extraccion/` (criterio v2). `refs_all.json` sigue usando además las descripciones oficiales como fuente más corta y curada para la web. |
 | Entregable actual | `Punzadas_Sonoras_referencias.xlsx` (4 pestañas: Referencias, Episodios, Autores, Leyenda) |
 
 Barthes es el eje del podcast: 812 menciones, presente en las seis temporadas. Ernaux, 240.
@@ -28,7 +28,7 @@ Barthes es el eje del podcast: 812 menciones, presente en las seis temporadas. E
 - **T3, T4, T5, especiales y Las Glosas (66 eps)** — descripciones de la playlist de YouTube
   `PLLbN7SMQhMVbsBcHlP9RnBXFjZyPgam6y`. Son descripciones largas, con bibliografía detallada.
 - **T1 y T2 (36 eps)** — no están en YouTube. Reconstruidos desde el feed RSS público
-  `https://feeds.megaphone.fm/PMSL3601016455` (117 episodios, el mismo que alimenta Spotify).
+  `https://feeds.megaphone.fm/PMSL3601016455` (130 episodios, el mismo que alimenta Spotify).
 - **T2 desde 2x09 (16 eps)** — además, la newsletter `https://punzadas.substack.com/feed`,
   que da títulos exactos y editoriales que la descripción omite. Solo sirve los 20 posts más
   recientes, así que las cartas de T1 ya no son accesibles por esa vía.
@@ -53,11 +53,11 @@ punzadassonoras/                  repo: github.com/maramotto/punzadassonoras
     ├── PILOTO_esquema_blando.md  esquema pendiente con ejemplos — LÉELO PRIMERO
     ├── Punzadas_Sonoras_referencias.xlsx    entregable actual
     ├── data/
-    │   ├── refs_all.json         ← DATASET PRINCIPAL. 123 episodios con sus referencias.
+    │   ├── refs_all.json         ← DATASET PRINCIPAL. 130 episodios con sus referencias.
     │   ├── episodios.json        índice de los 66 vídeos de YouTube
     │   ├── episodios_t1t2.json   índice de los 36 episodios de T1-T2 desde el RSS
     │   ├── cache_openlibrary.json  cache del enriquecimiento (225 entradas)
-    │   ├── feed.xml              feed RSS completo (117 episodios)
+    │   ├── feed.xml              feed RSS completo (130 episodios)
     │   ├── substack.xml          feed de la newsletter
     │   ├── refs_part1-4.json     extracción por lotes de T3-T5 (fuente de refs_all)
     │   ├── refs_t1t2.json        extracción de T1-T2 (fuente de refs_all)
@@ -322,7 +322,7 @@ Tres cosas que conviene tener claras:
 1. **Las caches de enriquecimiento (`cache_*.json`) hay que versionarlas.** Son 85 KB y son lo
    único que evita repetir el scrapeo de Dialnet y del MCU, que no tienen API, van por sesión
    y devuelven 503 en cuanto se les aprieta. Perderlas cuesta horas, no minutos.
-2. **`transcribir/transcripciones/` es el activo irrepetible del proyecto.** Son 117 JSON con
+2. **`transcribir/transcripciones/` es el activo irrepetible del proyecto.** Son 130 JSON con
    texto puntuado, marcas de tiempo y hablante: 111 horas de audio pasadas por la GPU del Mac.
    Ningún script del repo las reconstruye. **Decisión de Mara (2026-08-03): van al repo.**
    Git normal, no LFS (el archivo mayor son 304 KB, y en texto plano GitHub las deja buscar y
