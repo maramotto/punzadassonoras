@@ -8310,6 +8310,77 @@
   "id": "2026-12-10_acontecimiento-ser-tocado-por-algo"
  },
  {
+  "clave": "lchez-9YT68",
+  "serie": "Punzadas Sonoras",
+  "temporada": 6,
+  "codigo": "6x08",
+  "titulo": "Una mente de invierno",
+  "fecha": "2026-12-21",
+  "duracion_s": 4896,
+  "descripcion": "Inés y Paula abordan el concepto de invierno desde una perspectiva filosófica para celebrar esta estación tan especial. ¿Cómo nos relacionamos con las estaciones en general y con el invierno en particular? ¿Qué tienen que ver los afectos en nuestra experiencia invernal? Las chicas reflexionan a partir de «The Seasons: Philosophical, Literary, and Environmental Perspectives», editado por Luke Fischer y David Macauley, sobre cómo el invierno y las estaciones frías son un momento de contracción y recogimiento: ¿va todo esto en contra de las lógicas de producción y expansión en las que estamos inmersas? ¿Deberíamos aprovechar el invierno para la calma, la reflexión, el habitar los interiores? Después, las chicas abren distintas posibilidades para pensar el invierno: a partir del cuento «Encender una hoguera», de Jack London y el artículo «Jack London, the Writer of a Speculative Turn: “To build a Fire”, or Things Outside Outside Thought», de Masaomi Kobayashi, reflexionan sobre la impertinencia de quienes creen poder doblegar la naturaleza, del peligro de la falta de imaginación y de los motivos literarios del cuento. También piensan acerca del invierno interior con «La poética del espacio», de Bachelard, y reflexionan sobre un particular archivo de invierno a través del libro «No subir montañas», de Paula Pontes, donde la autora piensa en la idea de montaña que se ha construido y cómo los valles han sido los grandes olvidados. Para terminar, Inés y Paula hablan de «La hija del gran invierno», de Isabelle Autissier, donde reconstruye la vida de Arnarulunguaq, un icono del imaginario de Groenlandia; y de «Reimagining cultural memory of the Arctic in the graphic narratives of Oqaluttuaq», de Jeanne-Marie Viljoen y Magdalena Zolkos, para contrarrestar la idea de que los territorios helados son lugares vacíos.",
+  "url_youtube": "https://www.youtube.com/watch?v=lchez-9YT68",
+  "url_spotify": "https://open.spotify.com/show/444xAKuV4A4WUlSXqyl51P",
+  "url_audio": "https://traffic.megaphone.fm/PMSL3198754950.mp3",
+  "tiene_transcripcion": true,
+  "fuente_datos": "descripción de YouTube",
+  "orden": [
+   6,
+   8
+  ],
+  "tags": [
+   "Naturaleza y elementos",
+   "Filosofía y epistemología",
+   "Tiempo",
+   "Colonialismo y poscolonialismo",
+   "Memoria e historia"
+  ],
+  "tags_originales": [],
+  "refs": [
+   {
+    "autor": "Luke Fischer y David Macauley",
+    "obra": "The Seasons: Philosophical, Literary, and Environmental Perspectives",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Jack London",
+    "obra": "Encender una hoguera",
+    "tipo": "cuento"
+   },
+   {
+    "autor": "Masaomi Kobayashi",
+    "obra": "Jack London, the Writer of a Speculative Turn: \"To build a Fire\", or Things Outside Outside Thought",
+    "tipo": "artículo"
+   },
+   {
+    "autor": "Gaston Bachelard",
+    "obra": "La poética del espacio",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Paula Pontes",
+    "obra": "No subir montañas",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Isabelle Autissier",
+    "obra": "La hija del gran invierno",
+    "tipo": "libro"
+   },
+   {
+    "autor": "Arnarulunguaq",
+    "obra": "",
+    "tipo": "figura histórica"
+   },
+   {
+    "autor": "Jeanne-Marie Viljoen y Magdalena Zolkos",
+    "obra": "Reimagining cultural memory of the Arctic in the graphic narratives of Oqaluttuaq",
+    "tipo": "artículo"
+   }
+  ],
+  "notas_episodio": "Alta como episodio nuevo el 2026-12-24, vía scripts/17_nuevo_episodio.py (comando alta). Extracción completa desde el audio en podcast-data/extraccion/6x08.json (21 menciones, criterio v2).",
+  "id": "2026-12-21_una-mente-de-invierno"
+ },
+ {
   "clave": "Glosas 1x12",
   "serie": "Las Glosas",
   "temporada": null,
