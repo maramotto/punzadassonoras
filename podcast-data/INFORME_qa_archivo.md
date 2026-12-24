@@ -1,6 +1,6 @@
 # Informe de QA del archivo
 
-Generado por `15_qa_archivo.py` sobre 129 episodios y 6197 menciones. Solo diagnostico: no se ha corregido nada automaticamente.
+Generado por `15_qa_archivo.py` sobre 130 episodios y 6218 menciones. Solo diagnostico: no se ha corregido nada automaticamente.
 ## 1. Titulos de obra que normalizados coinciden pero se escriben distinto
 Mismo titulo (sin mayusculas/tildes/puntuacion) escrito de mas de una forma. Decide cual variante se queda; el resto hay que fundirlas.
 
@@ -214,7 +214,7 @@ Mismo titulo normalizado con mas de un autor distinto. Puede ser una atribucion 
 Total de obras con autoria en conflicto: 47
 
 ## 3. Menciones con autor "sin determinar"
-Total: 299. Agrupadas por obra para ver cuales se pueden completar a mano y cuales quedan fuera de rankings de autoria.
+Total: 301. Agrupadas por obra para ver cuales se pueden completar a mano y cuales quedan fuera de rankings de autoria.
 
 **(sin obra)** (101)
 - Glosas 1x02: 'esto también nos lo contaba Jorge Richman'
@@ -789,6 +789,12 @@ Total: 299. Agrupadas por obra para ver cuales se pueden completar a mano y cual
 **El acontecimiento** (1)
 - 6x07: 'de hecho, este libro se llevó al cine y recuerdo estaba justo pensando en la peli'
 
+**Ciclo de la Maladeta** (1)
+- 6x08: 'de Bárbara Fluxá o Ciclo de la maladeta. Ella un poco en las cartas le cuenta a otras personas'
+
+**La montaña sagrada** (1)
+- 6x08: 'Por ejemplo, hay una película que se llama La montaña sagrada de 1926.'
+
 **Glosas Emilianenses** (1)
 - Glosas 1x10: 'la referencia un poco de este nombre viene de las glosas emilianenses, de San Villán de la Cogolla'
 
@@ -814,7 +820,7 @@ Total: 299. Agrupadas por obra para ver cuales se pueden completar a mano y cual
 - Glosas 1x13: 'en Normal People me ha recordado mucho el personaje de Connell'
 
 ## 4. Menciones con confianza "baja"
-Total: 107.
+Total: 108.
 - **1x01** [14:31] Roland Barthes — *(sin obra)* — 'pues a Barney, como todos los días'
 - **1x05** [24:09] Blanca Junyent — *La princesa, sois vos* — 'nos va a leer un fragmento de un libro que se llama La princesa, sois vos de Blanca Jung Vidal que es un librito pequeño que mi librero favorito los libreros con su magia me recomendó'
 - **1x05** [33:12] Chanya Button — *Vita y Virginia* — 'vengo a recomendaros la lindísima película de Vita y Virginia sobre la historia de amor que hubo en el Londres de los años 20 entre estas dos increíbles escritoras'
@@ -916,6 +922,7 @@ Total: 107.
 - **6x04** [28:18] Juvan Aves — *(sin obra)* — 'los niños nacen animistas y luego pierden ese poder, o más bien se lo quitan. No soy historiador, pero ¿qué demonios le ha pasado al mundo?'
 - **6x04** [01:14:40] sin determinar — *Memoria del agua* — 'también hay un libro en pepitas que es algo así como Memoria del agua'
 - **6x06** [45:37] Peréñ — *(sin obra)* — 'hemos leído a un autor que es, no sé cómo se dice este apellido, pero Peréñ'
+- **6x08** [37:41] Zuró — *(sin obra)* — 'totalmente fuera a Zuro?'
 - **Glosas 1x05** [34:47] Universidad Oberta de Cataluña — *(sin obra)* — 'Yo leí, por ejemplo, uno de la UOC, de la Universidad Oberta de Cataluña, que estaba en su propia web, que hablaba de un poco el mar con el que está en España legalmente.'
 - **Glosas 1x05** [34:47] sin determinar — *(sin obra)* — 'También leí uno de unas chicas de Ecuador que hablaban de ellos, los dejaremos por ahí.'
 - **Glosas 1x06** [07:00] Fina Miralles — *(sin obra)* — 'como Remedios Varo, Pina Baus, Leonora Carrington, me hizo mucha ilusión ver los cuadros allí, Picasso Finamiralles y también autores'
@@ -925,21 +932,21 @@ Total: 107.
 
 ## 5. Nombres de autoria muy parecidos entre si
 Comparados solo dentro del mismo grupo de letra inicial (normalizada), asi que no detecta deformaciones que cambien la primera letra. Distancia de edicion pequena entre nombres normalizados; suele ser la misma persona transcrita de dos formas.
-- (distancia 1) 'Mirta Dermisache' / 'Mirtha Dermisache'
-- (distancia 1) 'Laurence Joseph' / 'Lawrence Joseph'
-- (distancia 1) 'Simone Veil' / 'Simone Weil'
-- (distancia 1) 'Rafael Andúgar Sousa' / 'Rafael Andújar Sousa'
-- (distancia 1) 'Marta Nussbaum' / 'Martha Nussbaum'
-- (distancia 1) 'Dahlia de la Cerda' / 'Dalia de la Cerda'
 - (distancia 1) 'Lidia Feito' / 'Lydia Feito'
+- (distancia 1) 'Rafael Andúgar Sousa' / 'Rafael Andújar Sousa'
+- (distancia 1) 'Mirta Dermisache' / 'Mirtha Dermisache'
+- (distancia 1) 'Simone Veil' / 'Simone Weil'
 - (distancia 1) 'Ana Pacheco' / 'Anna Pacheco'
-- (distancia 2) 'Amaral' / 'Amaya'
-- (distancia 2) 'Marta' / 'Maya'
-- (distancia 2) 'Tomás Pollán' / 'Tomás Poyán'
-- (distancia 2) 'ALIZZZ' / 'Aliz'
+- (distancia 1) 'Laurence Joseph' / 'Lawrence Joseph'
+- (distancia 1) 'Dahlia de la Cerda' / 'Dalia de la Cerda'
+- (distancia 1) 'Marta Nussbaum' / 'Martha Nussbaum'
 - (distancia 2) 'Eduardo Said' / 'Edward Said'
+- (distancia 2) 'Amaral' / 'Amaya'
 - (distancia 2) 'Denise Riley' / 'Dennis Riley'
+- (distancia 2) 'Tomás Pollán' / 'Tomás Poyán'
 - (distancia 2) 'Raina Fisher-Quann' / 'Rayne Fisher-Quann'
 - (distancia 2) 'Paul Ricoeur' / 'Paul Ricœur'
+- (distancia 2) 'Marta' / 'Maya'
+- (distancia 2) 'ALIZZZ' / 'Aliz'
 
 Total de parejas sospechosas: 16

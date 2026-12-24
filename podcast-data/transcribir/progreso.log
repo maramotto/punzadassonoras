@@ -612,3 +612,10 @@
 [21:20:56]   diarizado: 682 turnos en 449s
 [21:20:56]   → ok
 [21:20:56] listo. transcripciones completas: 129/129
+[13:03:13] motor: mlx-whisper (GPU Apple)
+[13:03:13] pendientes: 1 episodios (1.4 h de audio)
+[13:03:13] [1/1] 6x08 — Una mente de invierno
+[13:17:10]   transcrito: 1754 segmentos en 830s
+[13:24:25]   diarizado: 751 turnos en 435s
+[13:24:25]   → ok
+[13:24:25] listo. transcripciones completas: 130/130
