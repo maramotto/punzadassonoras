@@ -605,6 +605,19 @@ mark {
   height: 1.05rem;
 }
 
+/* A 320px los tres lettering de la nav sumaban 317px y sacaban 16px de scroll
+   horizontal a todo el sitio. */
+@media (max-width: 26rem) {
+  .cabecera-sitio__nav {
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .cabecera-sitio__nav .marca {
+    height: 0.9rem;
+  }
+}
+
 /* --- Hero de portada (index.astro) ---------------------------------------- */
 
 .hero-home {

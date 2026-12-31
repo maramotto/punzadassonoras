@@ -312,18 +312,3 @@ a.ficha-corcho:focus-visible {
     padding: 1.25rem 0.85rem 0.9rem;
   }
 }
-
-/* A 320px los tres lettering de la nav sumaban 317px y sacaban 16px de scroll
-   horizontal a todo el sitio. La regla vive aqui y no en global.css porque
-   corcho.css se importa despues en Base.astro, asi que gana sin subir la
-   especificidad, y porque global.css lo esta tocando otra tarea en paralelo. */
-@media (max-width: 26rem) {
-  .cabecera-sitio__nav {
-    gap: 0.9rem;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-  .cabecera-sitio__nav .marca {
-    height: 0.9rem;
-  }
-}
