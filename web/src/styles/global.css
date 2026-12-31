@@ -225,16 +225,50 @@ a {
   font: inherit;
   font-size: 0.85em;
 }
+/* Estado activo y foco en violeta de interfaz, no en el rojo de acento: el
+   rojo esta reservado para lo prioritario del archivo (T6, Las Glosas, lo
+   recien publicado) y pierde ese significado si tambien pinta botones. */
 .faceta[aria-pressed="true"] {
-  background: var(--color-acento);
-  border-color: var(--color-acento);
+  background: var(--color-interfaz);
+  border-color: var(--color-interfaz);
   color: var(--color-fondo);
 }
 .faceta:focus-visible,
 a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-acento);
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-interfaz);
   outline-offset: 2px;
+}
+
+/* Boton que abre el cajon de filtros en movil. Sustituye a la fila de ocho
+   popovers, que con position:absolute se salian de la pantalla. */
+.boton-cajon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  cursor: pointer;
+  /* 44px de alto: objetivo tactil comodo, no el de una linea de texto */
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font: inherit;
+  font-weight: 500;
+}
+
+.boton-cajon__marca {
+  background: var(--color-interfaz);
+  color: var(--color-fondo);
+  border-radius: 999px;
+  min-width: 1.5rem;
+  padding: 0.05rem 0.45rem;
+  text-align: center;
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
 }
 
 .opcion-combo {
@@ -245,7 +279,7 @@ button:focus-visible {
   font-size: 0.9em;
 }
 .opcion-combo[data-activa="true"] {
-  background: var(--color-acento);
+  background: var(--color-interfaz);
   color: var(--color-fondo);
 }
 .opcion-combo:not([data-activa="true"]):hover {

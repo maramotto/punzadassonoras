@@ -50,6 +50,17 @@ export function limpiarFiltro() {
   filtro$.set(FILTRO_VACIO);
 }
 
+/** Cuantas facetas tienen algo puesto, para el contador del boton "Filtros"
+ * en movil. Cuenta una por campo, no una por valor: "Tipo: libro, articulo"
+ * es UNA faceta activa. La busqueda de texto libre no cuenta, porque vive en
+ * su propia caja, siempre visible y fuera del cajon. */
+export function contarFacetasActivas(f: Filtro): number {
+  let n = 0;
+  for (const campo of CAMPOS_LISTA) if (f[campo].length > 0) n++;
+  for (const campo of CAMPOS_TEXTO) if (f[campo] != null) n++;
+  return n;
+}
+
 export function hayFiltrosActivos(f: Filtro): boolean {
   return (
     f.q !== "" ||
@@ -122,6 +133,92 @@ export function etiquetaTemporada(temporada: number | null, codigo: string): str
   if (codigo.startsWith("Glosas")) return "Glosas";
   if (temporada == null) return "Especial";
   return String(temporada);
+}
+
+// --- vocabulario de las facetas -------------------------------------------
+// Vive aqui, y no dentro de BarraFiltros, porque desde el rediseño movil hay
+// DOS superficies que pintan las mismas facetas: los popovers de escritorio y
+// el cajon de movil. Duplicar el orden o las opciones en dos sitios es como
+// se desincronizan.
+
+export type CampoMulti = "temporada" | "tema" | "tipo" | "alcance" | "funcion" | "confianza";
+
+export type Faceta =
+  | { tipo: "multi"; campo: CampoMulti; etiqueta: string }
+  | { tipo: "combo"; campo: "episodio" | "autor"; etiqueta: string };
+
+/** Orden pedido: Temporada, Episodio, Tema, Autor, Tipo, Alcance, Función,
+ * Confianza. Episodio y Autor son de seleccion unica con buscador (1.268
+ * autorias / 130 episodios no caben como checkboxes); el resto son
+ * multiseleccion de vocabulario cerrado y pequeño. */
+export const FACETAS: Faceta[] = [
+  { tipo: "multi", campo: "temporada", etiqueta: "Temporada" },
+  { tipo: "combo", campo: "episodio", etiqueta: "Episodio" },
+  { tipo: "multi", campo: "tema", etiqueta: "Tema" },
+  { tipo: "combo", campo: "autor", etiqueta: "Autor" },
+  { tipo: "multi", campo: "tipo", etiqueta: "Tipo" },
+  { tipo: "multi", campo: "alcance", etiqueta: "Alcance" },
+  { tipo: "multi", campo: "funcion", etiqueta: "Función" },
+  { tipo: "multi", campo: "confianza", etiqueta: "Confianza" },
+];
+
+export const FACETAS_MULTI = FACETAS.filter(
+  (f): f is Extract<Faceta, { tipo: "multi" }> => f.tipo === "multi",
+);
+
+/** Cuenta en cuantos episodios distintos aparece cada tema. */
+function episodiosPorTema(index: Index): Map<string, number> {
+  const conteo = new Map<string, number>();
+  for (const ep of index.eps) {
+    for (const temaIdx of ep[7]) {
+      const tema = index.temas[temaIdx];
+      conteo.set(tema, (conteo.get(tema) ?? 0) + 1);
+    }
+  }
+  return conteo;
+}
+
+/** Cuenta en cuantos episodios distintos aparece cada tipo. */
+function episodiosPorTipo(index: Index): Map<string, number> {
+  const vistos = new Map<string, Set<number>>();
+  for (const fila of index.refs) {
+    const [epIdx, , , , tipIdx] = fila;
+    const tipo = index.tip[tipIdx];
+    if (!tipo) continue;
+    if (!vistos.has(tipo)) vistos.set(tipo, new Set());
+    vistos.get(tipo)!.add(epIdx);
+  }
+  const conteo = new Map<string, number>();
+  for (const [tipo, epIdxs] of vistos) conteo.set(tipo, epIdxs.size);
+  return conteo;
+}
+
+function ordenarPorPresencia(valores: string[], conteo: Map<string, number>): string[] {
+  return [...valores].sort((a, b) => (conteo.get(b) ?? 0) - (conteo.get(a) ?? 0) || a.localeCompare(b, "es"));
+}
+
+export function opcionesDe(index: Index, campo: CampoMulti): string[] {
+  if (campo === "temporada") return ["1", "2", "3", "4", "5", "6", "Glosas", "Especial"];
+  if (campo === "tema") return ordenarPorPresencia(index.temas, episodiosPorTema(index));
+  if (campo === "tipo") return ordenarPorPresencia(index.tip.filter(Boolean), episodiosPorTipo(index));
+  const tabla: Record<string, string[]> = {
+    funcion: index.fun,
+    alcance: index.alc,
+    confianza: index.con,
+  };
+  return [...tabla[campo]].filter(Boolean).sort((a, b) => a.localeCompare(b, "es"));
+}
+
+/** Menciones por autoria, para ordenar las sugerencias del buscador de
+ * autoria por relevancia en vez de alfabeticamente sobre 1.268 nombres. */
+export function mencionesPorAutor(index: Index): Map<string, number> {
+  const conteo = new Map<string, number>();
+  for (const fila of index.refs) {
+    const autor = index.aut[fila[1]];
+    if (!autor || autor === "sin determinar") continue;
+    conteo.set(autor, (conteo.get(autor) ?? 0) + 1);
+  }
+  return conteo;
 }
 
 // --- sincronizacion con la query string -----------------------------------
