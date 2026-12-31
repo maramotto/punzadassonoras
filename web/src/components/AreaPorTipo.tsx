@@ -7,9 +7,9 @@ import { slugObra } from "../lib/slugs";
 import { comoTablaPorDefecto } from "../lib/movil";
 import type { Index } from "../lib/tipos";
 
-const MAX_TIPOS = 5; // + "otros" = 6, el maximo de colores categoricos que permite el plan
+const MAX_TIPOS = 4; // + "otros" = 5, el maximo que admite el fondo oscuro (ver global.css)
 const PALETA_REALES = [
-  "var(--color-cat-1)", "var(--color-cat-2)", "var(--color-cat-3)", "var(--color-cat-4)", "var(--color-cat-5)",
+  "var(--color-cat-1)", "var(--color-cat-2)", "var(--color-cat-3)", "var(--color-cat-4)",
 ];
 const COLOR_OTROS = "var(--color-cat-otros)";
 const TEMPORADAS = ["1", "2", "3", "4", "5", "6", "Glosas", "Especial"];

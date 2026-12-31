@@ -46,75 +46,84 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Paleta categorica: 6 tonos dentro de la familia rojo-rosa-ciruela del
-   lettering, en vez de repartidos cada 45 grados en todo el circulo de
-   matices. Solo caben 6 categorias distinguibles en esta familia (separadas
-   tambien por luminosidad, no solo por matiz); una setima entrada,
-   --color-cat-otros, agrupa lo que sobra. Par mas proximo en ΔE Oklab:
-   0.115, por encima del umbral de confusion 0.10 (ver
-   docs/paleta-universo-punzadas.md, seccion 3-4). Un solo tema, claro: el
-   lettering a mano (marca/*.svg) trae su tinta horneada en el propio SVG,
-   pensada para leerse sobre papel claro. */
+/* Tema OSCURO "Diario mural" (ver
+   docs/superpowers/specs/2026-12-31-rediseno-movil-diario-mural-design.md).
+   Revierte conscientemente el "un solo tema, claro" que documentaba este
+   mismo bloque: el fondo pasa a ser el corcho negro. El lettering a mano
+   (marca/*.svg) sigue trayendo su tinta oscura horneada en el SVG y NO se
+   re-exporta; vive sobre --color-banda, que se queda clara a proposito y
+   funciona como la tira de papel clavada sobre el corcho.
+
+   Paleta categorica: 4 + otros, no 6. Sobre fondo negro los seis de la
+   version clara no sobreviven -- cat-1 y cat-4 se hundian-- y re-escalonados
+   a la banda oscura solo caben cuatro: con un quinto, el par vino/magenta
+   cae a ΔE 0.072, indistinguible incluso con vision plena. Los cuatro que
+   quedan pasan banda de luminosidad, suelo de croma, separacion daltonica
+   (ΔE 0.142 deutan) y contraste >=3:1 contra el fondo. Cuatro basta para el
+   dato real: libro, articulo, persona y pelicula son el grueso de las
+   menciones y el resto cae en "otros". */
 :root {
-  /* Semanticos. Derivados de la tinta del lettering a mano (marca/*.svg),
-     verificados en gamut sRGB y contraste WCAG contra --color-fondo (ver
-     docs/paleta-universo-punzadas.md, seccion 4). */
-  --color-fondo: oklch(98% 0.008 15);
-  --color-superficie: oklch(100% 0 0);
-  --color-superficie-alta: oklch(95% 0.012 15);
-  --color-borde: oklch(87% 0.020 10);
-  --color-texto: oklch(18% 0.030 15);
-  --color-texto-tenue: oklch(43% 0.045 10);
-  --color-acento: oklch(45% 0.175 22);
+  /* Semanticos. Valores de docs/paleta-universo-punzadas.md seccion 5, ya
+     verificados: texto/fondo 16.99:1 AAA, tenue/fondo 7.86:1 AAA,
+     acento/fondo 6.86:1 AA, todo dentro del gamut sRGB. */
+  --color-fondo: oklch(15% 0.020 15);
+  --color-superficie: oklch(19% 0.024 15);
+  --color-superficie-alta: oklch(25% 0.030 15);
+  --color-borde: oklch(34% 0.035 12);
+  --color-texto: oklch(95% 0.010 15);
+  --color-texto-tenue: oklch(72% 0.025 12);
+  --color-acento: oklch(70% 0.160 18);
 
-  /* Negro de banda: pie, cabeceras de seccion. No se usa como fondo de
-     pagina, ver seccion 2 del documento de paleta. Se descarto para la
-     barra de filtros/titulo (ver --color-banda) porque el lettering a
-     mano de esas zonas tiene tinta oscura y se volveria ilegible. */
-  --color-tinta: oklch(15% 0.020 15);
-  --color-tinta-texto: oklch(95% 0.010 15);
+  /* Violeta de interfaz: estado activo, foco, boton primario. Vive FUERA de
+     la codificacion de datos -- no aparece en ningun grafico-- para que el
+     morado nunca signifique una categoria. Separado del acento en ΔE Oklab
+     0.195, holgado sobre el umbral 0.15. Contraste contra el fondo 7.00:1. */
+  --color-interfaz: oklch(70% 0.150 300);
 
-  /* Banda de titulo y filtros en /buscar y /explorar: --color-acento
-     mezclado 25% en blanco en OKLCH. Mucho mas saturada que
-     --color-superficie-alta a proposito, para que las 5 zonas de esas
-     paginas (menu, titulo, busqueda, filtros, resto) se lean claramente
-     distintas usando solo 3 colores alternados. Contraste contra la tinta
-     oscura del lettering: 4.4-8.4:1 (holgado); solo el trazo mas claro del
-     SVG (#9c94a4, minoritario) baja a 1.88:1, igual que ya aceptamos para
-     --color-fondo en el documento de paleta. */
+  /* Banda de titulo y filtros en /buscar y /explorar. En el tema oscuro es
+     la tira de papel clavada: se mantiene CLARA justamente porque es donde
+     se apoya el lettering a mano, cuya tinta oscura no se puede recolorear
+     desde CSS. Contraste contra esa tinta: 4.4-8.4:1; solo el trazo mas
+     claro del SVG (#9c94a4, minoritario) baja a 1.88:1. */
   --color-banda: oklch(86% 0.044 22);
 
-  /* rampa secuencial de un solo tono, clara a oscura, para las matrices.
-     El peldano 5 ES la tinta del lettering (#69000f del SVG). */
-  --color-secuencial-1: oklch(95% 0.020 15);
-  --color-secuencial-2: oklch(84% 0.065 15);
-  --color-secuencial-3: oklch(68% 0.130 18);
-  --color-secuencial-4: oklch(50% 0.180 22);
-  --color-secuencial-5: oklch(33% 0.133 24);
+  /* Rampa secuencial de un solo tono para las matrices. Sobre fondo negro va
+     de OSCURA A CLARA: la intensidad percibida se invierte respecto al tema
+     claro, asi que el peldano 1 es el que casi se funde con el fondo. */
+  --color-secuencial-1: oklch(28% 0.040 15);
+  --color-secuencial-2: oklch(40% 0.090 18);
+  --color-secuencial-3: oklch(54% 0.150 20);
+  --color-secuencial-4: oklch(68% 0.170 20);
+  --color-secuencial-5: oklch(82% 0.120 15);
 
-  --color-cat-1: oklch(45% 0.175 25);
-  --color-cat-2: oklch(62% 0.150 15);
-  --color-cat-3: oklch(80% 0.085 5);
-  --color-cat-4: oklch(40% 0.135 348);
-  --color-cat-5: oklch(58% 0.145 332);
-  --color-cat-6: oklch(70% 0.095 315);
-  /* Mas oscuro que el resto a proposito: bajo simulacion de daltonismo, el
-     mismo nivel de luminosidad que cat-2/cat-5 (58-62%) los confundia con
-     "otros" (dE simulado 0.03-0.09, por debajo del umbral 0.10) aunque en
-     color normal no eran el par mas proximo. Verificado con matrices de
-     Machado/Oliveira/Fito (deuteranopia y protanopia): a 25% de luminosidad
-     el peor caso sube a dE=0.12, por encima del umbral en ambas
-     simulaciones y en color normal. */
-  --color-cat-otros: oklch(25% 0.030 20);
+  --color-cat-1: oklch(52% 0.170 25);  /* #b63132 rojo profundo */
+  --color-cat-2: oklch(66% 0.140 8);   /* #d86a82 coral         */
+  --color-cat-3: oklch(50% 0.150 345); /* #9b3876 vino          */
+  --color-cat-4: oklch(64% 0.130 322); /* #b170bb lila          */
+  /* Al reves que en el tema claro, donde "otros" era el MAS oscuro para no
+     confundirse bajo simulacion de daltonismo: sobre negro ese truco deja de
+     funcionar (a 25% de luminosidad no se veria), asi que ahora es el mas
+     claro y el menos saturado -- gris rosado, un no-color. Queda a ΔE 0.143
+     del categorico mas proximo. Cae fuera de la banda categorica a
+     proposito: no compite como matiz, se lee como "lo que sobra". */
+  --color-cat-otros: oklch(72% 0.012 330);
 
-  /* Divergente por LUMINOSIDAD dentro de la familia roja, no por matiz (antes
-     verde entusiasta <-> rojo critico). El matiz ya no distingue, asi que
-     .punto-tono anade forma redundante: ver esa regla mas abajo. Par mas
-     proximo en ΔE Oklab: ambivalente/neutro, 0.125. */
-  --color-tono-entusiasta: oklch(60% 0.150 5);    /* circulo relleno */
-  --color-tono-ambivalente: oklch(48% 0.130 345); /* circulo medio relleno */
-  --color-tono-neutro: oklch(52% 0.012 340);      /* anillo */
-  --color-tono-critico: oklch(27% 0.100 25);      /* circulo relleno oscuro */
+  /* Divergente por LUMINOSIDAD dentro de la familia roja, no por matiz, y
+     re-escalonado a la banda oscura: los cuatro superan 3:1 contra el fondo
+     (el critico del tema claro, al 27%, era invisible aqui). Par interno mas
+     proximo: ambivalente/neutro, ΔE 0.131.
+
+     El critico queda a solo ΔE 0.044 de --color-cat-1. Es inevitable: ambas
+     escalas viven en la misma familia estrecha. Lo que las separa no es el
+     matiz sino el canal de forma y el tipo de marca -- el tono SIEMPRE es un
+     punto con forma redundante (.punto-tono: relleno / anillo / medio
+     relleno) y la categoria SIEMPRE es un segmento de barra con leyenda. Esa
+     es la razon de ser de .punto-tono; si alguna vez se pinta un tono sin su
+     forma, este par se vuelve ambiguo. */
+  --color-tono-entusiasta: oklch(84% 0.085 5);    /* circulo relleno */
+  --color-tono-ambivalente: oklch(70% 0.130 345); /* circulo medio relleno */
+  --color-tono-neutro: oklch(64% 0.014 340);      /* anillo */
+  --color-tono-critico: oklch(56% 0.155 28);      /* circulo relleno oscuro */
 
   --text-base: clamp(1rem, 0.94rem + 0.3vw, 1.0625rem);
   --text-hero: clamp(2.5rem, 1.2rem + 5vw, 5.5rem);
@@ -130,7 +139,7 @@
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
@@ -496,10 +505,28 @@ mark {
   width: auto;
 }
 
+/* Etiqueta de papel: cualquier lettering que NO caiga ya sobre una banda
+   clara necesita llevarse su propio trozo de papel debajo, porque su tinta
+   va horneada en el SVG. Forma minima del componente; el corcho completo
+   (chincheta, giro, borde rasgado) llega con EtiquetaMarca. */
+.marca-en-papel {
+  display: inline-block;
+  background: var(--color-banda);
+  padding: 0.35em 0.6em;
+  border-radius: 2px 5px 2px 5px;
+  box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.55);
+}
+
 /* --- Cabecera del sitio (Base.astro, todas las paginas) ------------------ */
 
+/* Tira de papel clavada sobre el corcho: la cabecera se mantiene CLARA en el
+   tema oscuro porque es donde viven los cuatro SVG de lettering, cuya tinta
+   oscura esta horneada en los paths y no se puede recolorear desde CSS. Es la
+   misma solucion que --color-banda aplica en los titulos de /buscar y
+   /explorar. Sin esto, el wordmark queda tinta oscura sobre fondo oscuro. */
 .cabecera-sitio {
-  border-bottom: 1px solid var(--color-borde);
+  background: var(--color-banda);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-banda) 72%, black);
 }
 
 .cabecera-sitio__interior {
