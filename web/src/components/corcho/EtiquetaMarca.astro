@@ -1,0 +1,31 @@
+---
+/* El lettering de public/images/marca/*.svg lleva la tinta oscura horneada en
+ * los paths: no hay CSS que la aclare. En vez de re-exportar los SVG en tinta
+ * clara (que exigiria tener los originales), cada marca que cae sobre el
+ * tablero oscuro se lleva debajo su propio trozo de papel. */
+interface Props {
+  src: string;
+  alt: string;
+  /** Altura del lettering. Cualquier unidad CSS. */
+  alto?: string;
+  /** Giro en grados; por defecto recto, que es lo que quiere un wordmark. */
+  giro?: number;
+  /** El pie no necesita chincheta: la etiqueta va en linea dentro del texto. */
+  chincheta?: boolean;
+  class?: string;
+}
+
+const { src, alt, alto, giro = 0, chincheta = true, class: clase } = Astro.props;
+
+const clases = [
+  "etiqueta-marca",
+  chincheta ? null : "etiqueta-marca--sin-chincheta",
+  clase,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<span class={clases} style={giro ? `rotate:${giro}deg` : undefined}>
+  <img class="marca" src={src} alt={alt} style={alto ? `height:${alto}` : undefined} />
+</span>

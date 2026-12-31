@@ -1,0 +1,329 @@
+/* --- Primitivas de corcho (Diario mural) ---------------------------------
+ *
+ * El tablero es el fondo oscuro del sitio; lo que se clava encima es papel.
+ * Dos colores locales, los dos derivados de tokens que ya existen, para no
+ * inventar valores sueltos:
+ *
+ *   --corcho-papel  es --color-banda, la misma tira clara sobre la que ya se
+ *                   apoya el lettering a mano en la cabecera y en los titulos
+ *                   de /buscar y /explorar.
+ *   --corcho-tinta  se mezcla desde ese mismo papel hacia el negro, asi que
+ *                   acompana al papel si algun dia cambia de tono. Contraste
+ *                   contra el papel ~12:1.
+ *
+ * El rojo (--color-acento) es lo prioritario: chinchetas, cordel y sello. El
+ * morado (--color-interfaz) es cromo de interfaz y no entra aqui como dato.
+ */
+
+.corcho {
+  --corcho-papel: var(--color-banda);
+  --corcho-tinta: color-mix(in oklch, var(--color-banda) 18%, black);
+  --corcho-tinta-tenue: color-mix(in oklch, var(--color-banda) 42%, black);
+}
+
+/* --- Ficha de papel ------------------------------------------------------ */
+
+.ficha-corcho {
+  position: relative;
+  display: block;
+  background: var(--corcho-papel);
+  color: var(--corcho-tinta);
+  padding: 1.35rem 1rem 0.95rem;
+  border-radius: 2px 6px 3px 7px;
+  box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.65);
+  text-decoration: none;
+  /* Titulos largos (hay obras de 80 caracteres y autorias como "Laura C. Vela
+     y Carlota Visier") tienen que partir, nunca empujar la pagina. */
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* La chincheta. Decorativa: el significado va en el texto de la ficha. */
+.ficha-corcho::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  left: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--color-acento);
+  box-shadow:
+    0 2px 3px rgb(0 0 0 / 0.5),
+    inset 0 -1px 2px rgb(0 0 0 / 0.25);
+}
+
+a.ficha-corcho {
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) var(--ease-out-expo);
+}
+a.ficha-corcho:hover,
+a.ficha-corcho:focus-visible {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.75);
+}
+a.ficha-corcho:focus-visible {
+  outline: 3px solid var(--color-interfaz);
+  outline-offset: 3px;
+}
+
+.ficha-corcho__meta {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--corcho-tinta-tenue);
+  margin-bottom: 0.3rem;
+}
+
+.ficha-corcho__titulo {
+  display: block;
+  font-family: "Syne", "DM Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.ficha-corcho__cita {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  font-style: italic;
+  color: var(--corcho-tinta-tenue);
+}
+
+/* Variante pequena: las obras que cuelgan del cordel bajo un episodio. */
+.ficha-corcho--menuda {
+  padding: 1.1rem 0.8rem 0.75rem;
+}
+.ficha-corcho--menuda .ficha-corcho__titulo {
+  font-size: 0.88rem;
+}
+.ficha-corcho--menuda::before {
+  width: 0.55rem;
+  height: 0.55rem;
+}
+
+/* --- Cordel -------------------------------------------------------------- */
+
+.cordel {
+  display: block;
+  color: var(--color-acento);
+}
+.cordel--vertical {
+  width: 1.5rem;
+  height: 1.75rem;
+  margin-inline: auto;
+}
+.cordel--horizontal {
+  width: 2.5rem;
+  height: 1rem;
+}
+
+/* --- Sello --------------------------------------------------------------- */
+
+.sello {
+  display: inline-block;
+  padding: 0.05em 0.6em;
+  border: 2px solid var(--color-acento);
+  border-radius: 3px 9px 3px 9px;
+  color: var(--color-acento);
+  font-family: "Syne", "DM Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  rotate: -7deg;
+  opacity: 0.92;
+}
+
+/* --- Etiqueta de papel para el lettering --------------------------------- */
+
+/* El lettering de marca/*.svg trae la tinta oscura horneada en los paths y no
+   se puede recolorear desde CSS, asi que cada marca que no caiga ya sobre una
+   banda clara se lleva su propio trozo de papel debajo. */
+.etiqueta-marca {
+  position: relative;
+  display: inline-block;
+  background: var(--color-banda);
+  padding: 0.5rem 0.9rem;
+  border-radius: 2px 6px 3px 7px;
+  box-shadow: 0 5px 12px -5px rgb(0 0 0 / 0.6);
+  line-height: 0;
+}
+.etiqueta-marca::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--color-acento);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+}
+.etiqueta-marca--sin-chincheta::before {
+  content: none;
+}
+.etiqueta-marca img {
+  display: block;
+  width: auto;
+}
+
+/* El wordmark de la portada: la etiqueta se ajusta al lettering, que es quien
+   manda el tamano. Sustituye a .hero-home__wordmark de global.css. Lleva mas
+   aire arriba que una etiqueta normal para que la chincheta no caiga encima
+   de las letras. */
+.hero-home__etiqueta {
+  padding: 1.25rem 1rem 0.9rem;
+}
+.hero-home__etiqueta img {
+  width: clamp(14rem, 7rem + 30vw, 40rem);
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- Tablero de la portada ----------------------------------------------- */
+
+.seccion-tablero {
+  padding-block: 0 var(--space-section);
+}
+
+.tablero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 2rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.tablero__pila {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tablero__titulo {
+  font-family: "Syne", "DM Sans", system-ui, sans-serif;
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tablero__nota {
+  margin: 0 0 1.25rem;
+  color: var(--color-texto-tenue);
+  font-size: 0.9rem;
+}
+
+.tablero__obras {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* --- Miniatura del mapa completo ----------------------------------------- */
+
+.mapa-mini {
+  display: block;
+  position: relative;
+  padding: 1.1rem 1.25rem 1.35rem;
+  border: 1.5px dashed var(--color-borde);
+  border-radius: 14px 5px 14px 5px;
+  background: var(--color-superficie);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+.mapa-mini:hover,
+.mapa-mini:focus-visible {
+  border-color: var(--color-acento);
+  transform: translateY(-2px);
+}
+.mapa-mini:focus-visible {
+  outline: 3px solid var(--color-interfaz);
+  outline-offset: 3px;
+}
+
+.mapa-mini__titulo {
+  font-family: "Syne", "DM Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-acento);
+}
+
+.mapa-mini__nota {
+  margin: 0.2rem 0 0.9rem;
+  font-size: 0.85rem;
+  color: var(--color-texto-tenue);
+}
+
+/* Una columna por episodio, en orden cronologico. Altura por numero de
+   menciones, color por la rampa secuencial; en rojo los de T6 y Las Glosas,
+   que es lo que la portada prioriza. */
+.mapa-mini__barras {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 3.5rem;
+}
+.mapa-mini__barras i {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 1px 1px 0 0;
+  background: var(--color-secuencial-2);
+}
+.mapa-mini__barras i[data-destacado="si"] {
+  background: var(--color-acento);
+}
+
+.mapa-mini__leyenda {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--color-texto-tenue);
+}
+.mapa-mini__leyenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.mapa-mini__leyenda i {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+}
+
+@media (max-width: 40rem) {
+  .tablero {
+    gap: 1.75rem 1rem;
+  }
+  .ficha-corcho {
+    padding: 1.25rem 0.85rem 0.9rem;
+  }
+}
+
+/* A 320px los tres lettering de la nav sumaban 317px y sacaban 16px de scroll
+   horizontal a todo el sitio. La regla vive aqui y no en global.css porque
+   corcho.css se importa despues en Base.astro, asi que gana sin subir la
+   especificidad, y porque global.css lo esta tocando otra tarea en paralelo. */
+@media (max-width: 26rem) {
+  .cabecera-sitio__nav {
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .cabecera-sitio__nav .marca {
+    height: 0.9rem;
+  }
+}

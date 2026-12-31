@@ -1,20 +1,81 @@
 ---
 import Base from "../layouts/Base.astro";
-import MatrizTemasGrafico from "../components/MatrizTemasGrafico.tsx";
+import EtiquetaMarca from "../components/corcho/EtiquetaMarca.astro";
+import FichaCorcho from "../components/corcho/FichaCorcho.tsx";
+import Cordel from "../components/corcho/Cordel.tsx";
+import Sello from "../components/corcho/Sello.tsx";
 import { indexBuild } from "../lib/datosBuild";
+import { etiquetaTemporada } from "../lib/store";
+import { slugObra } from "../lib/slugs";
+import type { FilaEpisodio, Index } from "../lib/tipos";
 
-const index = indexBuild();
+const index: Index = indexBuild();
+
+/** El episodio mas reciente de un grupo de temporada, con las obras que mas
+ * cita. Es lo que la portada pone por delante: lo que esta pasando ahora. */
+function ultimoDe(grupo: string) {
+  let mejor: { ep: FilaEpisodio; epIdx: number } | null = null;
+  index.eps.forEach((ep, epIdx) => {
+    if (etiquetaTemporada(ep[5], ep[1]) !== grupo) return;
+    if (!mejor || ep[3] > mejor.ep[3]) mejor = { ep, epIdx };
+  });
+  if (!mejor) return null;
+  const { ep, epIdx } = mejor;
+
+  const porObra = new Map<string, { autor: string; obra: string; n: number; cita: string }>();
+  for (const r of index.refs) {
+    if (r[0] !== epIdx) continue;
+    const obra = index.obr[r[2]];
+    if (!obra) continue; // menciones de una autoria sin obra concreta
+    const autor = index.aut[r[1]];
+    const clave = `${autor}||${obra}`;
+    const previo = porObra.get(clave);
+    if (previo) previo.n += 1;
+    else porObra.set(clave, { autor, obra, n: 1, cita: r[11] });
+  }
+  const obras = [...porObra.values()].sort((a, b) => b.n - a.n).slice(0, 3);
+  const menciones = index.refs.filter((r) => r[0] === epIdx).length;
+
+  return { ep, obras, menciones };
+}
+
+const destacados = [
+  { grupo: "6", rotulo: "Temporada 6", ultimo: ultimoDe("6") },
+  { grupo: "Glosas", rotulo: "Las Glosas", ultimo: ultimoDe("Glosas") },
+].filter((d) => d.ultimo !== null);
+
+/** Una barra por episodio, en orden cronologico: la silueta del archivo
+ * entero. Las de T6 y Las Glosas van en rojo, que es lo que esta portada
+ * prioriza. Es la miniatura que lleva al mapa completo de /explorar. */
+const mencionesPorEp = new Array(index.eps.length).fill(0);
+for (const r of index.refs) mencionesPorEp[r[0]] += 1;
+const maxMenciones = Math.max(...mencionesPorEp, 1);
+
+const barras = index.eps
+  .map((ep, i) => ({
+    codigo: ep[1],
+    titulo: ep[2],
+    fecha: ep[3],
+    n: mencionesPorEp[i],
+    grupo: etiquetaTemporada(ep[5], ep[1]),
+  }))
+  .sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+const fmtFecha = (f: string) =>
+  new Date(`${f}T12:00:00`).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
 ---
 
 <Base
   titulo="universopunzadas"
   descripcion="Catálogo navegable de las referencias culturales citadas en Punzadas Sonoras: qué se cita, quién lo cita y en qué episodio, con la cita literal y el minuto exacto."
 >
-  <section class="hero-home envoltura">
+  <section class="hero-home envoltura corcho">
     <h1 class="hero-home__titulo">
-      <span class="marca-en-papel">
-        <img class="marca hero-home__wordmark" src="/images/marca/universo-punzadas-letras.svg" alt="universopunzadas" />
-      </span>
+      <EtiquetaMarca
+        src="/images/marca/universo-punzadas-letras.svg"
+        alt="universopunzadas"
+        class="hero-home__etiqueta"
+      />
     </h1>
     <p class="hero-home__intro">
       Catálogo navegable de las referencias culturales citadas en <strong>Punzadas Sonoras</strong>: qué se
@@ -38,7 +99,63 @@ const index = indexBuild();
     </div>
   </section>
 
+  <section class="envoltura corcho seccion-tablero" aria-labelledby="recien-clavado">
+    <h2 class="tablero__titulo" id="recien-clavado">
+      Recién clavado <Sello texto="nuevo" />
+    </h2>
+    <p class="tablero__nota">
+      Lo último de la temporada 6 y de Las Glosas, con el hilo hacia las obras que más se citan en cada
+      episodio.
+    </p>
+
+    <div class="tablero">
+      {
+        destacados.map(({ rotulo, ultimo }) => (
+          <div class="tablero__pila">
+            <FichaCorcho
+              href={`/episodio/${ultimo!.ep[0]}`}
+              meta={`${rotulo} · ${ultimo!.ep[1]} · ${fmtFecha(ultimo!.ep[3])} · ${ultimo!.menciones} menciones`}
+              titulo={ultimo!.ep[2]}
+            />
+            <Cordel orientacion="vertical" />
+            <div class="tablero__obras">
+              {ultimo!.obras.map((o) => (
+                <FichaCorcho
+                  menuda
+                  href={`/obra/${slugObra(o.autor, o.obra)}`}
+                  meta={o.autor || "sin autoría registrada"}
+                  titulo={o.obra}
+                />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
   <section class="envoltura seccion-home-matriz">
-    <MatrizTemasGrafico client:visible />
+    <a class="mapa-mini" href="/explorar">
+      <span class="mapa-mini__titulo">El archivo completo</span>
+      <p class="mapa-mini__nota">
+        {index.eps.length} episodios en orden cronológico, por número de menciones. Toca para abrir el mapa
+        entero: matriz de temas, autorías y obras en diálogo.
+      </p>
+      <span class="mapa-mini__barras" aria-hidden="true">
+        {
+          barras.map((b) => (
+            <i
+              style={`height:${Math.max(6, Math.round((Math.sqrt(b.n / maxMenciones) * 100)))}%`}
+              data-destacado={b.grupo === "6" || b.grupo === "Glosas" ? "si" : "no"}
+              title={`${b.codigo} · ${b.titulo} · ${b.n} menciones`}
+            />
+          ))
+        }
+      </span>
+      <span class="mapa-mini__leyenda">
+        <span><i style="background:var(--color-acento)"></i> Temporada 6 y Las Glosas</span>
+        <span><i style="background:var(--color-secuencial-2)"></i> Temporadas 1 a 5 y especiales</span>
+      </span>
+    </a>
   </section>
 </Base>
