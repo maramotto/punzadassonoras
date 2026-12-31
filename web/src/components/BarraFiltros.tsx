@@ -4,105 +4,75 @@ import {
   actualizarFiltro,
   alternarValor,
   conectarUrl,
+  contarFacetasActivas,
   etiquetaTemporada,
+  FACETAS,
+  FACETAS_MULTI,
   filtro$,
   filtrarIndices,
   hayFiltrosActivos,
   limpiarFiltro,
+  mencionesPorAutor,
   normalizarBusqueda,
+  opcionesDe,
 } from "../lib/store";
+import { CONSULTA_MOVIL } from "../lib/movil";
 import { cargarIndex } from "../lib/datos";
+import CajonFiltros from "./corcho/CajonFiltros";
 import type { Index } from "../lib/tipos";
 
-type CampoMulti = "temporada" | "tema" | "tipo" | "alcance" | "funcion" | "confianza";
-
-// Orden pedido: Temporada, Episodio, Tema, Autor, Tipo, Alcance, Función,
-// Confianza. Episodio y Autor son de seleccion unica con buscador (1.160
-// autorias / 118 episodios no caben como checkboxes); el resto son
-// multiseleccion de vocabulario cerrado y pequeño.
-const ORDEN: ({ tipo: "multi"; campo: CampoMulti; etiqueta: string } | { tipo: "combo"; campo: "episodio" | "autor"; etiqueta: string })[] = [
-  { tipo: "multi", campo: "temporada", etiqueta: "Temporada" },
-  { tipo: "combo", campo: "episodio", etiqueta: "Episodio" },
-  { tipo: "multi", campo: "tema", etiqueta: "Tema" },
-  { tipo: "combo", campo: "autor", etiqueta: "Autor" },
-  { tipo: "multi", campo: "tipo", etiqueta: "Tipo" },
-  { tipo: "multi", campo: "alcance", etiqueta: "Alcance" },
-  { tipo: "multi", campo: "funcion", etiqueta: "Función" },
-  { tipo: "multi", campo: "confianza", etiqueta: "Confianza" },
-];
-
-/** Cuenta en cuántos episodios distintos aparece cada tema, recorriendo el
- * conjunto de todos los episodios disponibles (no las menciones filtradas). */
-function episodiosPorTema(index: Index): Map<string, number> {
-  const conteo = new Map<string, number>();
-  for (const ep of index.eps) {
-    for (const temaIdx of ep[7]) {
-      const tema = index.temas[temaIdx];
-      conteo.set(tema, (conteo.get(tema) ?? 0) + 1);
-    }
-  }
-  return conteo;
-}
-
-/** Cuenta en cuántos episodios distintos aparece cada tipo, recorriendo el
- * conjunto de todos los episodios disponibles (no las menciones filtradas). */
-function episodiosPorTipo(index: Index): Map<string, number> {
-  const vistos = new Map<string, Set<number>>();
-  for (const fila of index.refs) {
-    const [epIdx, , , , tipIdx] = fila;
-    const tipo = index.tip[tipIdx];
-    if (!tipo) continue;
-    if (!vistos.has(tipo)) vistos.set(tipo, new Set());
-    vistos.get(tipo)!.add(epIdx);
-  }
-  const conteo = new Map<string, number>();
-  for (const [tipo, epIdxs] of vistos) conteo.set(tipo, epIdxs.size);
-  return conteo;
-}
-
-function ordenarPorPresencia(valores: string[], conteo: Map<string, number>): string[] {
-  return [...valores].sort((a, b) => (conteo.get(b) ?? 0) - (conteo.get(a) ?? 0) || a.localeCompare(b, "es"));
-}
-
-/** Menciones por autoría, para ordenar las sugerencias del buscador de
- * autoría por relevancia en vez de alfabéticamente sobre 1.160 nombres. */
-function mencionesPorAutor(index: Index): Map<string, number> {
-  const conteo = new Map<string, number>();
-  for (const fila of index.refs) {
-    const autor = index.aut[fila[1]];
-    if (!autor || autor === "sin determinar") continue;
-    conteo.set(autor, (conteo.get(autor) ?? 0) + 1);
-  }
-  return conteo;
-}
-
-function opcionesDe(index: Index, campo: CampoMulti): string[] {
-  if (campo === "temporada") return ["1", "2", "3", "4", "5", "6", "Glosas", "Especial"];
-  if (campo === "tema") return ordenarPorPresencia(index.temas, episodiosPorTema(index));
-  if (campo === "tipo") return ordenarPorPresencia(index.tip.filter(Boolean), episodiosPorTipo(index));
-  const tabla: Record<string, string[]> = {
-    funcion: index.fun,
-    alcance: index.alc,
-    confianza: index.con,
-  };
-  return [...tabla[campo]].filter(Boolean).sort((a, b) => a.localeCompare(b, "es"));
+/** Hace falta saber el ancho en JS, no solo en CSS, porque el cajon y los
+ * popovers son arboles distintos y no basta con esconder uno: montar los dos
+ * duplicaria los ids y las trampas de foco.
+ *
+ * Arranca en `false` y se corrige despues de montar. El servidor no ve
+ * `window`, asi que si el estado inicial consultara matchMedia, el HTML del
+ * servidor diria "escritorio" y el primer render del cliente diria "movil":
+ * React rompe eso con el error 418. A diferencia de comoTablaPorDefecto(),
+ * aqui SI seguimos escuchando cambios -- girar el telefono tiene que mover la
+ * barra al patron correcto, no dejarla a medias. */
+function usarPantallaEstrecha(): boolean {
+  const [estrecha, setEstrecha] = useState(false);
+  useEffect(() => {
+    const consulta = window.matchMedia(CONSULTA_MOVIL);
+    const aplicar = () => setEstrecha(consulta.matches);
+    aplicar();
+    consulta.addEventListener("change", aplicar);
+    return () => consulta.removeEventListener("change", aplicar);
+  }, []);
+  return estrecha;
 }
 
 export default function BarraFiltros() {
   const filtro = useStore(filtro$);
   const [index, setIndex] = useState<Index | null>(null);
   const [facetaAbierta, setFacetaAbierta] = useState<string | null>(null);
+  const [cajonAbierto, setCajonAbierto] = useState(false);
   const [consultaAutor, setConsultaAutor] = useState("");
   const [consultaEpisodio, setConsultaEpisodio] = useState("");
+  const estrecha = usarPantallaEstrecha();
   // para devolver el foco al boton que abrio el panel, al cerrarlo con Escape
   // o haciendo clic fuera -- si no, un teclado se queda sin saber donde esta
   const botonesRef = useRef<Record<string, HTMLButtonElement | null>>({});
   const panelRef = useRef<HTMLDivElement>(null);
+  const botonCajonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     conectarUrl();
     cargarIndex().then(setIndex);
   }, []);
+
+  // Si la ventana se ensancha con el cajon abierto, los popovers toman el
+  // relevo y el cajon tiene que irse: si no, queda un <dialog> modal
+  // bloqueando una pantalla que ya no lo necesita.
+  useEffect(() => {
+    if (!estrecha) setCajonAbierto(false);
+  }, [estrecha]);
+
+  function cerrarCajon() {
+    setCajonAbierto(false);
+    botonCajonRef.current?.focus();
+  }
 
   function cerrarFaceta() {
     if (facetaAbierta) botonesRef.current[facetaAbierta]?.focus();
@@ -128,6 +98,7 @@ export default function BarraFiltros() {
 
   const total = index?.refs.length ?? 0;
   const activos = index ? filtrarIndices(index, filtro).length : total;
+  const nFacetasActivas = contarFacetasActivas(filtro);
 
   const sugerenciasAutor = useMemo(() => {
     if (!index) return [];
@@ -213,8 +184,21 @@ export default function BarraFiltros() {
           style={{ height: "1.1rem", width: "auto", display: "block", alignSelf: "flex-start" }}
         />
 
+        {estrecha ? (
+          <button
+            ref={botonCajonRef}
+            type="button"
+            className="boton-cajon"
+            onClick={() => setCajonAbierto(true)}
+            aria-haspopup="dialog"
+            aria-expanded={cajonAbierto}
+          >
+            Filtros
+            {nFacetasActivas > 0 && <span className="boton-cajon__marca">{nFacetasActivas}</span>}
+          </button>
+        ) : (
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-          {ORDEN.map((entrada) => {
+          {FACETAS.map((entrada) => {
             if (entrada.tipo === "combo") {
               const esAutor = entrada.campo === "autor";
               const valor = esAutor ? filtro.autor : filtro.episodio;
@@ -359,6 +343,7 @@ export default function BarraFiltros() {
             );
           })}
         </div>
+        )}
 
         {hayFiltrosActivos(filtro) && (
           <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
@@ -378,7 +363,7 @@ export default function BarraFiltros() {
                 </button>
               </span>
             )}
-            {ORDEN.filter((e): e is Extract<typeof e, { tipo: "multi" }> => e.tipo === "multi").flatMap(({ campo, etiqueta }) =>
+            {FACETAS_MULTI.flatMap(({ campo, etiqueta }) =>
               filtro[campo].map((valor) => (
                 <span className="chip" key={`${campo}-${valor}`}>
                   {etiqueta}: {valor}
@@ -400,6 +385,10 @@ export default function BarraFiltros() {
         )}
         </div>
       </div>
+
+      {/* Solo se monta en pantalla estrecha: tener los dos arboles a la vez
+          duplicaria las casillas y las trampas de foco. */}
+      {estrecha && <CajonFiltros abierto={cajonAbierto} onCerrar={cerrarCajon} index={index} />}
     </div>
   );
 }
