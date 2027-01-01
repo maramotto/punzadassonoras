@@ -5,16 +5,10 @@ import { actualizarFiltro, filtrarIndices, filtro$ } from "../lib/store";
 import { cargarIndex } from "../lib/datos";
 import { slugificar } from "../lib/slugs";
 import { comoTablaPorDefecto } from "../lib/movil";
+import { anchoBandaNombres, rankingAutores, type FilaAutor } from "../lib/ranking";
 import type { Index } from "../lib/tipos";
 
 const TOP_N = 20;
-
-interface FilaAutor {
-  autor: string;
-  menciones: number;
-  obras: number;
-  episodios: number;
-}
 
 export default function RankingAutores() {
   const filtro = useStore(filtro$);
@@ -37,25 +31,7 @@ export default function RankingAutores() {
     if (!index) return { top: [] as FilaAutor[], totalAutorias: 0, total: 0 };
 
     const idxsFiltrados = filtrarIndices(index, filtro);
-    const porAutor = new Map<string, { menciones: number; obras: Set<string>; episodios: Set<number> }>();
-    for (const i of idxsFiltrados) {
-      const fila = index.refs[i];
-      const autor = index.aut[fila[1]];
-      if (!autor || autor === "sin determinar") continue;
-      const obra = index.obr[fila[2]];
-      let a = porAutor.get(autor);
-      if (!a) {
-        a = { menciones: 0, obras: new Set(), episodios: new Set() };
-        porAutor.set(autor, a);
-      }
-      a.menciones++;
-      if (obra) a.obras.add(obra);
-      a.episodios.add(fila[0]);
-    }
-
-    const todas: FilaAutor[] = [...porAutor.entries()]
-      .map(([autor, a]) => ({ autor, menciones: a.menciones, obras: a.obras.size, episodios: a.episodios.size }))
-      .sort((a, b) => b.menciones - a.menciones);
+    const todas = rankingAutores(index, idxsFiltrados);
 
     return { top: todas.slice(0, TOP_N), totalAutorias: todas.length, total: idxsFiltrados.length };
   }, [index, filtro]);
@@ -63,43 +39,61 @@ export default function RankingAutores() {
   useEffect(() => {
     if (!index || !contenedorRef.current || comoTabla || top.length === 0) return;
     const contenedor = contenedorRef.current;
-    contenedor.replaceChildren();
 
-    const figura = Plot.plot({
-      width: Math.max(600, contenedor.clientWidth || 600),
-      height: top.length * 24 + 20,
-      marginLeft: 190,
-      marginBottom: 30,
-      style: { background: "transparent", color: "var(--color-texto)" },
-      x: { label: "menciones", grid: true },
-      y: { domain: top.map((f) => f.autor), label: null },
-      marks: [
-        Plot.barX(top, {
-          x: "menciones",
-          y: "autor",
-          fill: "var(--color-acento)",
-          sort: { y: "-x" },
-          title: (d: FilaAutor) => `${d.autor} · ${d.menciones} mención(es) · ${d.obras} obra(s) · ${d.episodios} episodio(s) — clic para filtrar`,
-        }),
-        Plot.ruleX([0], { ariaHidden: "true" }),
-      ],
-    });
+    function pintar() {
+      contenedor.replaceChildren();
 
-    // "aria-label=bar" lo lleva el <g> que envuelve todas las barras, no cada
-    // rect individual; sus hijos siguen el mismo orden que "top" al no haber
-    // pasado "sort" como mark option aparte del propio orden de los datos.
-    const grupoBarras = figura.querySelector("[aria-label='bar']");
-    if (grupoBarras) {
-      Array.from(grupoBarras.children).forEach((nodo, i) => {
-        const fila = top[i];
-        if (!fila) return;
-        (nodo as SVGElement).style.cursor = "pointer";
-        nodo.addEventListener("click", () => actualizarFiltro({ autor: fila.autor }));
+      // El ancho sigue al contenedor en vez de forzar un minimo de 600px, que
+      // era scroll horizontal garantizado en un movil. La banda de nombres se
+      // estima del nombre mas largo: con 190px fijos, "Chantal Maillard" o
+      // "Laura C. Vela y Carlota Visier" se recortaban en pantalla estrecha.
+      const ancho = Math.max(280, contenedor.clientWidth || 600);
+      const figura = Plot.plot({
+        width: ancho,
+        height: top.length * 24 + 20,
+        marginLeft: anchoBandaNombres(top.map((f) => f.autor), ancho),
+        marginBottom: 30,
+        style: { background: "transparent", color: "var(--color-texto)" },
+        x: { label: "menciones", grid: true },
+        y: { domain: top.map((f) => f.autor), label: null },
+        marks: [
+          Plot.barX(top, {
+            x: "menciones",
+            y: "autor",
+            fill: "var(--color-acento)",
+            sort: { y: "-x" },
+            title: (d: FilaAutor) => `${d.autor} · ${d.menciones} mención(es) · ${d.obras} obra(s) · ${d.episodios} episodio(s) — clic para filtrar`,
+          }),
+          Plot.ruleX([0], { ariaHidden: "true" }),
+        ],
       });
+
+      // "aria-label=bar" lo lleva el <g> que envuelve todas las barras, no cada
+      // rect individual; sus hijos siguen el mismo orden que "top" al no haber
+      // pasado "sort" como mark option aparte del propio orden de los datos.
+      const grupoBarras = figura.querySelector("[aria-label='bar']");
+      if (grupoBarras) {
+        Array.from(grupoBarras.children).forEach((nodo, i) => {
+          const fila = top[i];
+          if (!fila) return;
+          (nodo as SVGElement).style.cursor = "pointer";
+          nodo.addEventListener("click", () => actualizarFiltro({ autor: fila.autor }));
+        });
+      }
+
+      contenedor.appendChild(figura);
     }
 
-    contenedor.appendChild(figura);
-    return () => figura.remove();
+    pintar();
+
+    // El ancho de la banda de nombres depende del ancho disponible, asi que
+    // girar el telefono o cambiar el tamano de la ventana obliga a recalcular.
+    const observador = new ResizeObserver(pintar);
+    observador.observe(contenedor);
+    return () => {
+      observador.disconnect();
+      contenedor.replaceChildren();
+    };
   }, [top, comoTabla, index]);
 
   return (

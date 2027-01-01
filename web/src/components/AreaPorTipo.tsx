@@ -4,10 +4,11 @@ import { useStore } from "@nanostores/react";
 import { etiquetaTemporada, filtrarIndices, filtro$ } from "../lib/store";
 import { cargarIndex } from "../lib/datos";
 import { slugObra } from "../lib/slugs";
-import { comoTablaPorDefecto } from "../lib/movil";
+import "./corcho/franja.css";
+import { comoTablaPorDefecto, CONSULTA_MOVIL } from "../lib/movil";
+import { ETIQUETA_OTROS, plegarTipos } from "../lib/tipos-plegado";
 import type { Index } from "../lib/tipos";
 
-const MAX_TIPOS = 4; // + "otros" = 5, el maximo que admite el fondo oscuro (ver global.css)
 const PALETA_REALES = [
   "var(--color-cat-1)", "var(--color-cat-2)", "var(--color-cat-3)", "var(--color-cat-4)",
 ];
@@ -35,6 +36,8 @@ export default function AreaPorTipo() {
   const [index, setIndex] = useState<Index | null>(null);
   const [comoTabla, setComoTabla] = useState(false);
   const [seleccion, setSeleccion] = useState<{ temporada: string; tipo: string } | null>(null);
+  const [esMovil, setEsMovil] = useState(false);
+  const [temporadaVisible, setTemporadaVisible] = useState("6");
   const contenedorRef = useRef<HTMLDivElement>(null);
   const dialogoRef = useRef<HTMLDivElement>(null);
 
@@ -79,11 +82,24 @@ export default function AreaPorTipo() {
     if (comoTablaPorDefecto()) setComoTabla(true);
   }, []);
 
+  // Ocho temporadas x cinco tipos son cuarenta tramos: en un movil salen
+  // barras de tres pixeles. Por debajo del corte se ensena una temporada cada
+  // vez, navegable con chips. Escucha el cambio de tamano, no solo el valor
+  // inicial: girar el telefono tiene que mover el grafico al modo correcto.
+  useEffect(() => {
+    const mq = window.matchMedia(CONSULTA_MOVIL);
+    const sincronizar = () => setEsMovil(mq.matches);
+    sincronizar();
+    mq.addEventListener("change", sincronizar);
+    return () => mq.removeEventListener("change", sincronizar);
+  }, []);
+
   // Color fijo por tipo, calculado sobre TODO el corpus (no el subconjunto
   // filtrado): asi ningun tipo cambia de color al filtrar, solo puede dejar
-  // de tener barra si su conteo en el filtro actual es cero. Los 5 tipos mas
-  // citados en el conjunto completo son los que tienen color propio; el
-  // resto siempre cae en "otros".
+  // de tener barra si su conteo en el filtro actual es cero. Quien decide que
+  // cuatro llevan color es plegarTipos, que ademas manda el cajon de sastre
+  // "otro" a "otros" aunque su recuento lo ponga por delante de "pelicula":
+  // con un slice a secas salia una leyenda con "otro" y "otros" a la vez.
   const { tiposReales, topSet, colorPorTipo } = useMemo(() => {
     if (!index) return { tiposReales: [] as string[], topSet: new Set<string>(), colorPorTipo: new Map<string, string>() };
     const totalGlobal = new Map<string, number>();
@@ -92,7 +108,7 @@ export default function AreaPorTipo() {
       if (!tipo) continue;
       totalGlobal.set(tipo, (totalGlobal.get(tipo) ?? 0) + 1);
     }
-    const tiposReales = [...totalGlobal.entries()].sort((a, b) => b[1] - a[1]).slice(0, MAX_TIPOS).map(([t]) => t);
+    const { tipos: tiposReales } = plegarTipos(totalGlobal);
     const colorPorTipo = new Map<string, string>(tiposReales.map((t, i) => [t, PALETA_REALES[i]]));
     return { tiposReales, topSet: new Set(tiposReales), colorPorTipo };
   }, [index]);
@@ -111,7 +127,7 @@ export default function AreaPorTipo() {
     }
     const presentes = tiposReales.filter((t) => (totalPorTipo.get(t) ?? 0) > 0);
     const hayOtros = [...totalPorTipo.keys()].some((t) => !topSet.has(t));
-    const tiposOrdenados = hayOtros ? [...presentes, "otros"] : presentes;
+    const tiposOrdenados = hayOtros ? [...presentes, ETIQUETA_OTROS] : presentes;
 
     const conteoSegmento = new Map<string, number>(); // `${temporada}|${tipoAgrupado}` -> n
     const obrasPorSegmento = new Map<string, Map<string, ObraDelSegmento>>(); // `${temporada}|${tipoAgrupado}` -> autor||obra -> detalle
@@ -122,7 +138,7 @@ export default function AreaPorTipo() {
       const temporada = etiquetaTemporada(ep[5], ep[1]);
       const tipoReal = index.tip[fila[4]];
       if (!tipoReal) continue;
-      const tipoAgrupado = topSet.has(tipoReal) ? tipoReal : "otros";
+      const tipoAgrupado = topSet.has(tipoReal) ? tipoReal : ETIQUETA_OTROS;
       const claveSeg = `${temporada}|${tipoAgrupado}`;
       conteoSegmento.set(claveSeg, (conteoSegmento.get(claveSeg) ?? 0) + 1);
 
@@ -158,13 +174,18 @@ export default function AreaPorTipo() {
 
     if (segmentos.length === 0) return;
 
+    // En movil solo entra la temporada elegida; en escritorio, las ocho.
+    const visibles = esMovil ? segmentos.filter((s) => s.temporada === temporadaVisible) : segmentos;
+    if (visibles.length === 0) return;
+    const dominioX = esMovil ? [NOMBRE_TEMPORADA[temporadaVisible]] : TEMPORADAS.map((t) => NOMBRE_TEMPORADA[t]);
+
     const figura = Plot.plot({
       width: contenedor.clientWidth || 900,
-      height: 420,
+      height: esMovil ? 300 : 420,
       marginLeft: 48,
       marginBottom: 40,
       style: { background: "transparent", color: "var(--color-texto)" },
-      x: { domain: TEMPORADAS.map((t) => NOMBRE_TEMPORADA[t]), label: null },
+      x: { domain: dominioX, label: null },
       y: { label: "menciones", grid: true },
       color: {
         domain: tiposOrdenados,
@@ -172,7 +193,7 @@ export default function AreaPorTipo() {
         legend: true,
       },
       marks: [
-        Plot.barY(segmentos, {
+        Plot.barY(visibles, {
           x: (d: Segmento) => NOMBRE_TEMPORADA[d.temporada],
           y: "n",
           fill: "tipo",
@@ -188,7 +209,7 @@ export default function AreaPorTipo() {
     const grupoBarras = figura.querySelector("[aria-label='bar']");
     if (grupoBarras) {
       Array.from(grupoBarras.children).forEach((nodo, i) => {
-        const seg = segmentos[i];
+        const seg = visibles[i];
         if (!seg) return;
         (nodo as SVGElement).style.cursor = "pointer";
         nodo.addEventListener("click", () => setSeleccion({ temporada: seg.temporada, tipo: seg.tipo }));
@@ -197,7 +218,7 @@ export default function AreaPorTipo() {
 
     contenedor.appendChild(figura);
     return () => figura.remove();
-  }, [segmentos, tiposOrdenados, comoTabla, index, colorPorTipo]);
+  }, [segmentos, tiposOrdenados, comoTabla, index, colorPorTipo, esMovil, temporadaVisible]);
 
   const claveSeleccion = seleccion ? `${seleccion.temporada}|${seleccion.tipo}` : null;
   const obrasSeleccion = claveSeleccion ? obrasPorSegmento.get(claveSeleccion) ?? [] : [];
@@ -208,8 +229,9 @@ export default function AreaPorTipo() {
         <div>
           <h2>Área por tipo</h2>
           <p className="nota-grafico">
-            Menciones por tipo de obra, una barra por temporada. Clic en un tramo de color: lista de obras de ese
-            tipo en esa temporada. {total.toLocaleString("es")} mención(es) con los filtros activos.
+            Menciones por tipo de obra, una barra por temporada{esMovil ? ", de una en una en pantalla estrecha" : ""}.
+            Clic en un tramo de color: lista de obras de ese tipo en esa temporada.{" "}
+            {total.toLocaleString("es")} mención(es) con los filtros activos.
           </p>
         </div>
         <button type="button" className="faceta" onClick={() => setComoTabla((v) => !v)}>
@@ -221,7 +243,24 @@ export default function AreaPorTipo() {
         segmentos.length === 0 ? (
           <p className="nota-grafico">Sin menciones que coincidan con los filtros activos.</p>
         ) : (
-          <div ref={contenedorRef} className="contenedor-grafico-scroll" />
+          <>
+            {esMovil && (
+              <div className="area-tipo__temporadas" role="group" aria-label="Temporada que se muestra">
+                {TEMPORADAS.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    className="faceta"
+                    aria-pressed={t === temporadaVisible}
+                    onClick={() => setTemporadaVisible(t)}
+                  >
+                    {t === "Glosas" ? "Glosas" : t === "Especial" ? "Esp." : `T${t}`}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div ref={contenedorRef} className="contenedor-grafico-scroll" />
+          </>
         )
       ) : (
         <div className="contenedor-tabla-scroll">
