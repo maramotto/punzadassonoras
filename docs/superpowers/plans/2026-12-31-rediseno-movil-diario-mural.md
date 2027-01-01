@@ -47,7 +47,10 @@ TanStack Table + Virtual, Vitest (nuevo), Playwright (nuevo).
 - **Filtro sin resultados**: una faceta que deja 0 menciones → la `Franja` y la
   `Matriz` deben mostrar un estado vacío explícito, no un gráfico de altura 0.
   Test en Tarea 6.
-- **`autor: "desconocido"`** (227 menciones, el tercer "autor" más frecuente) →
+- **Autoría sin identificar** — en el dato actual la etiqueta es `"sin
+  determinar"` (301 menciones), el **segundo** "autor" más frecuente, por
+  delante de Ernaux; `"desconocido"` (227) venía de `plan-web-graficos.md` y ya
+  no existe en el índice →
   no puede aparecer como persona en el ranking ni en una ficha. Test en Tarea 6.
 - **Menciones sin `inicio_s`** → el Pulso y la Regleta deben omitirlas, no
   pintarlas en el minuto 0. Test en Tarea 8.

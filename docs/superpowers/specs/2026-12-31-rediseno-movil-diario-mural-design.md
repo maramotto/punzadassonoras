@@ -126,11 +126,18 @@ separación daltónica ΔE 14,2 (deutan) ✓ · visión normal ΔE 15,2 ✓ · c
 **Con una quinta ranura falla**: el par vino↔magenta cae a ΔE 7,2, indistinguible
 incluso con visión plena, así que no se fuerza.
 
-Encaja con los datos sin recortar nada real: los cuatro tipos mayoritarios son
-libro (3.420), artículo (629), persona (536) y película (212); concepto, serie,
-obra de arte, podcast, poema, música y teatro caben en "otros". En
+Encaja con los datos sin recortar nada real. Contado sobre el `index.json` de
+hoy (130 episodios, 6.218 menciones): libro 3.686 · artículo 721 · persona 644 ·
+**otro 280** · película 251 · concepto 187 · serie 118 · obra de arte 89. Ojo con
+el cuarto puesto: lo ocupa `otro`, que es un cajón de sastre y **no puede llevar
+color propio** — daría una leyenda con "otro" y "otros" a la vez. Los cuatro
+colores van a libro, artículo, persona y película, y todo lo demás (incluido
+`otro`) se pliega en "otros": 5.302 con color + 916 en otros = 6.218. En
 `AreaPorTipo.tsx`, `MAX_TIPOS` pasa de 5 a **4** (el recorte de 8→6 del documento
 de paleta ya está aplicado en el código).
+
+Las cifras de `plan-web-graficos.md` (agosto 2026: libro 3.420, artículo 629…)
+están desfasadas; cuenta siempre del `index.json`.
 
 ### Tono
 
