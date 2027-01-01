@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import * as Plot from "@observablehq/plot";
+import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@nanostores/react";
 import { actualizarFiltro, filtrarIndices, filtro$ } from "../lib/store";
-import { cargarIndex, resolverColorFinal } from "../lib/datos";
+import { cargarIndex } from "../lib/datos";
+import { agruparPorTemporada, type ClaveGrupo } from "../lib/temporadas";
 import { comoTablaPorDefecto } from "../lib/movil";
+import Matriz, { type FilaMatriz } from "./corcho/Matriz";
 import type { Index } from "../lib/tipos";
 
 const TOP_N = 24;
@@ -11,17 +12,20 @@ const TOP_N = 24;
 interface Celda {
   autor: string;
   epIdx: number;
-  fecha: Date;
+  fecha: string;
   episodioTitulo: string;
   episodioId: string;
   menciones: number;
 }
 
+/** Las 24 autorias mas citadas x episodios, una temporada cada vez. Misma
+ * reticula que la matriz de temas: comparten el componente Matriz para que no
+ * se separen con el tiempo. */
 export default function MatrizAutorEpisodio() {
   const filtro = useStore(filtro$);
   const [index, setIndex] = useState<Index | null>(null);
   const [comoTabla, setComoTabla] = useState(false);
-  const contenedorRef = useRef<HTMLDivElement>(null);
+  const [grupoActivo, setGrupoActivo] = useState<ClaveGrupo>("6");
 
   useEffect(() => {
     cargarIndex().then(setIndex);
@@ -34,8 +38,16 @@ export default function MatrizAutorEpisodio() {
     if (comoTablaPorDefecto()) setComoTabla(true);
   }, []);
 
-  const { celdas, autoresOrdenados, total } = useMemo(() => {
-    if (!index) return { celdas: [] as Celda[], autoresOrdenados: [] as string[], total: 0 };
+  const { filas, grupos, celdasMapa, maxValor, total, celdas } = useMemo(() => {
+    if (!index)
+      return {
+        filas: [] as FilaMatriz[],
+        grupos: [],
+        celdasMapa: new Map<string, number>(),
+        maxValor: 1,
+        total: 0,
+        celdas: [] as Celda[],
+      };
 
     const idxsFiltrados = filtrarIndices(index, filtro);
 
@@ -51,75 +63,29 @@ export default function MatrizAutorEpisodio() {
       .map(([autor]) => autor);
     const topSet = new Set(top);
 
-    const conteo = new Map<string, number>(); // `${autor}|${epIdx}` -> n
+    const celdasMapa = new Map<string, number>();
     for (const i of idxsFiltrados) {
       const fila = index.refs[i];
       const autor = index.aut[fila[1]];
       if (!topSet.has(autor)) continue;
       const clave = `${autor}|${fila[0]}`;
-      conteo.set(clave, (conteo.get(clave) ?? 0) + 1);
+      celdasMapa.set(clave, (celdasMapa.get(clave) ?? 0) + 1);
     }
+    const maxValor = Math.max(1, ...celdasMapa.values());
 
-    const salida: Celda[] = [];
-    for (const [clave, n] of conteo) {
-      const [autor, epIdxStr] = clave.split("|");
-      const epIdx = Number(epIdxStr);
+    const celdas: Celda[] = [];
+    for (const [clave, n] of celdasMapa) {
+      const corte = clave.lastIndexOf("|");
+      const autor = clave.slice(0, corte);
+      const epIdx = Number(clave.slice(corte + 1));
       const ep = index.eps[epIdx];
-      salida.push({ autor, epIdx, fecha: new Date(ep[3]), episodioTitulo: ep[2], episodioId: ep[0], menciones: n });
+      celdas.push({ autor, epIdx, fecha: ep[3], episodioTitulo: ep[2], episodioId: ep[0], menciones: n });
     }
-    return { celdas: salida, autoresOrdenados: top, total: idxsFiltrados.length };
+
+    const filas: FilaMatriz[] = top.map((autor) => ({ clave: autor, etiqueta: autor }));
+
+    return { filas, grupos: agruparPorTemporada(index), celdasMapa, maxValor, total: idxsFiltrados.length, celdas };
   }, [index, filtro]);
-
-  useEffect(() => {
-    if (!index || !contenedorRef.current || comoTabla || celdas.length === 0) return;
-    const contenedor = contenedorRef.current;
-    contenedor.replaceChildren();
-
-    const figura = Plot.plot({
-      width: Math.max(900, contenedor.clientWidth || 900),
-      height: 560,
-      marginLeft: 190,
-      marginBottom: 10,
-      padding: 0,
-      style: { background: "transparent", color: "var(--color-texto)", fontSize: "10px" },
-      x: { axis: null, domain: index.eps.map((_, i) => i) },
-      y: { domain: autoresOrdenados, label: null },
-      color: {
-        type: "sqrt",
-        range: [resolverColorFinal("var(--color-secuencial-1)"), resolverColorFinal("var(--color-secuencial-5)")],
-        interpolate: "hcl",
-        label: "menciones",
-        legend: true,
-      },
-      marks: [
-        Plot.cell(celdas, {
-          x: "epIdx",
-          y: "autor",
-          fill: "menciones",
-          inset: 0.5,
-          title: (d: Celda) => `${d.autor}\n${d.episodioTitulo} (${d.fecha.toISOString().slice(0, 10)})\n${d.menciones} mención(es)`,
-        }),
-      ],
-    });
-
-    // "aria-label=cell" lo lleva el <g> que envuelve todas las celdas, no
-    // cada rect individual; sus hijos siguen el mismo orden que "celdas"
-    // porque no se pasa ninguna opcion de "sort" al mark.
-    const grupoCeldas = figura.querySelector("[aria-label='cell']");
-    if (grupoCeldas) {
-      Array.from(grupoCeldas.children).forEach((nodo, i) => {
-        const celda = celdas[i];
-        if (!celda) return;
-        (nodo as SVGElement).style.cursor = "pointer";
-        nodo.addEventListener("click", () => {
-          actualizarFiltro({ autor: celda.autor, episodio: celda.episodioId });
-        });
-      });
-    }
-
-    contenedor.appendChild(figura);
-    return () => figura.remove();
-  }, [celdas, autoresOrdenados, comoTabla, index]);
 
   return (
     <div className="tarjeta-grafico">
@@ -127,9 +93,9 @@ export default function MatrizAutorEpisodio() {
         <div>
           <h2>Matriz de autoría</h2>
           <p className="nota-grafico">
-            Las {TOP_N} autorías más citadas × {index?.eps.length ?? 0} episodios. Intensidad en escala raíz.
-            Clic en una celda: filtra por esa autoría en ese episodio. {total.toLocaleString("es")} mención(es) con
-            los filtros activos.
+            Las {TOP_N} autorías más citadas, una temporada cada vez. Intensidad en escala raíz. Toca una celda
+            para filtrar por esa autoría en ese episodio. {total.toLocaleString("es")} mención(es) con los
+            filtros activos.
           </p>
         </div>
         <button type="button" className="faceta" onClick={() => setComoTabla((v) => !v)}>
@@ -138,10 +104,18 @@ export default function MatrizAutorEpisodio() {
       </div>
 
       {!comoTabla ? (
-        celdas.length === 0 ? (
-          <p className="nota-grafico">Sin menciones que coincidan con los filtros activos.</p>
-        ) : (
-          <div ref={contenedorRef} className="contenedor-grafico-scroll" />
+        index && (
+          <Matriz
+            filas={filas}
+            grupos={grupos}
+            grupoActivo={grupoActivo}
+            onGrupo={setGrupoActivo}
+            eps={index.eps}
+            celdas={celdasMapa}
+            maxValor={maxValor}
+            rotuloFilas="Autoría"
+            onCelda={(autor, epIdx) => actualizarFiltro({ autor, episodio: index.eps[epIdx][0] })}
+          />
         )
       ) : (
         <div className="contenedor-tabla-scroll">
@@ -165,10 +139,17 @@ export default function MatrizAutorEpisodio() {
                       </button>
                     </td>
                     <td>{c.episodioTitulo}</td>
-                    <td>{c.fecha.toISOString().slice(0, 10)}</td>
+                    <td>{c.fecha}</td>
                     <td>{c.menciones}</td>
                   </tr>
                 ))}
+              {celdas.length === 0 && (
+                <tr>
+                  <td colSpan={4} className="nota-grafico">
+                    Sin menciones que coincidan con los filtros activos.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

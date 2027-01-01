@@ -1,0 +1,201 @@
+/* Pulso: en que minuto del episodio se cita, temporada a temporada.
+ *
+ * Un carril por agrupacion (ocho, las mismas que la matriz) y,
+ * dentro, las menciones colocadas por su minuto. No es una dispersion de
+ * 6.218 puntos sueltos: en un movil eso es intocable y se vuelve una mancha.
+ * Los puntos se agrupan en casillas de dos minutos y se apilan hacia arriba,
+ * asi que lo que se lee es la FORMA de la distribucion -donde se concentra
+ * la conversacion dentro del episodio- y no cada punto individual.
+ *
+ * El eje de minutos es porcentual sobre MINUTO_MAX (90), no en pixeles: asi
+ * los ocho carriles comparten escala a cualquier ancho y se pueden comparar
+ * de un vistazo, que es el sentido de los small multiples. */
+
+.pulso {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pulso__carril {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr 2.6rem;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.2rem;
+}
+
+.pulso__rotulo,
+.pulso__total {
+  font-size: 0.72rem;
+  color: var(--color-texto-tenue);
+  font-variant-numeric: tabular-nums;
+}
+.pulso__total {
+  text-align: right;
+}
+
+/* Rojo solo en el rotulo del grupo que sigue en emision: marca "esto esta
+ * pasando ahora", no intensidad de dato. El dato lo llevan los puntos. */
+.pulso__carril[data-aldia="si"] .pulso__rotulo {
+  color: var(--color-acento);
+  font-weight: 500;
+}
+
+/* overflow:hidden no es cosmetico: las pilas de las casillas mas cargadas
+ * sobresalian por arriba y se metian en el carril de encima, de modo que
+ * parecia que la T3 tenia menciones que eran de la T4. El recorte garantiza
+ * que cada carril solo muestre lo suyo. */
+.pulso__pista {
+  position: relative;
+  display: block;
+  height: 2.5rem;
+  overflow: hidden;
+  background: var(--color-superficie-alta);
+  border-radius: 2px;
+}
+
+/* Cada casilla se ancla a su minuto y crece hacia arriba desde la linea de
+ * base, como un histograma tumbado. translateX(-50%) la centra en su
+ * posicion real en el eje en vez de dejarla colgando a la derecha. */
+.pulso__casilla {
+  position: absolute;
+  bottom: 0.15rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 1px;
+}
+
+.pulso__punto {
+  width: 0.34rem;
+  height: 0.34rem;
+  border-width: 1px;
+}
+
+/* Una casilla que no cabe entera se remata con una muesca tenue arriba: dice
+ * "aqui hay mas" sin meter una cifra ilegible entre los puntos. El numero
+ * exacto esta en el title de la pila. */
+.pulso__casilla[data-saturada="si"]::after {
+  content: "";
+  order: -1;
+  width: 0.34rem;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-texto-tenue);
+  opacity: 0.8;
+}
+
+.pulso__carril-vacio {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  color: var(--color-texto-tenue);
+  opacity: 0.7;
+}
+
+/* Las marcas del eje se alinean con la pista, no con la tarjeta: de ahi el
+ * mismo encaje de columnas que .pulso__carril. */
+.pulso__ejes {
+  position: relative;
+  height: 1.1rem;
+  margin: 0.2rem 2.6rem 0 3.1rem;
+  font-size: 0.62rem;
+  color: var(--color-texto-tenue);
+}
+.pulso__ejes span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-variant-numeric: tabular-nums;
+}
+
+.pulso__leyenda {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  font-size: 0.72rem;
+  color: var(--color-texto-tenue);
+}
+.pulso__leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* --- Deslizadores de rango ---------------------------------------------- */
+
+/* Dos deslizadores nativos, no un brush de arrastre: en tactil el brush
+ * exige precision de pixel y compite con el scroll de la pagina. El nativo
+ * trae accesibilidad de teclado y tamano de pulgar del sistema. */
+.pulso__rango {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: end;
+  margin-bottom: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--color-superficie-alta);
+  border-radius: var(--radio);
+}
+
+.pulso__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.72rem;
+  color: var(--color-texto-tenue);
+  flex: 1 1 11rem;
+}
+
+.pulso__campo input[type="range"] {
+  accent-color: var(--color-interfaz);
+  width: 100%;
+  min-height: 1.5rem;
+}
+
+.pulso__lectura {
+  margin: 0;
+  font-size: 0.78rem;
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pulso__quitar {
+  font: inherit;
+  font-size: 0.72rem;
+  color: var(--color-interfaz);
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  cursor: pointer;
+}
+.pulso__quitar:focus-visible {
+  outline: 2px solid var(--color-interfaz);
+  outline-offset: 2px;
+}
+
+@media (max-width: 40rem) {
+  .pulso__carril {
+    grid-template-columns: 2.2rem 1fr 2.2rem;
+    gap: 0.35rem;
+  }
+  .pulso__ejes {
+    margin-inline: 2.2rem 2.2rem;
+  }
+  .pulso__pista {
+    height: 2.1rem;
+  }
+}

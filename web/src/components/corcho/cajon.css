@@ -1,0 +1,224 @@
+/* Cajon de filtros: la bandeja a pantalla completa que sustituye a los
+   popovers de escritorio por debajo de 640px. Los popovers usaban
+   position:absolute sin ningun breakpoint, asi que en movil se salian de la
+   pantalla -- este componente es el arreglo. */
+
+.cajon {
+  /* El <dialog> nativo trae margenes y ancho automaticos centrados: aqui
+     queremos una hoja que ocupe todo. */
+  margin: 0;
+  padding: 0;
+  border: none;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  overscroll-behavior: contain;
+}
+
+/* El display SOLO cuando esta abierto. El navegador esconde un <dialog> sin
+   el atributo `open` con `display:none`, asi que declarar `display:flex` en
+   la regla base lo pisa y la bandeja aparece incrustada en la pagina. */
+.cajon[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.cajon::backdrop {
+  background: color-mix(in oklch, var(--color-fondo) 78%, transparent);
+}
+
+.cajon__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: calc(0.9rem + env(safe-area-inset-top, 0px)) 1.1rem 0.9rem;
+  background: var(--color-banda);
+  color: var(--color-fondo);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-banda) 72%, black);
+}
+
+.cajon__titulo {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.cajon__recuento {
+  margin: 0.15rem 0 0;
+  font-size: 0.85em;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.cajon__cerrar {
+  all: unset;
+  cursor: pointer;
+  /* 44px de lado: objetivo tactil minimo comodo */
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  line-height: 1;
+  border-radius: var(--radio);
+}
+.cajon__cerrar:focus-visible {
+  outline: 2px solid var(--color-interfaz);
+  outline-offset: 2px;
+}
+
+.cajon__cuerpo {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.5rem 1.1rem 1.25rem;
+}
+
+.cajon__faceta {
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.cajon__faceta summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  /* altura comoda para el dedo, no la de una linea de texto */
+  padding: 0.85rem 0.2rem;
+  font-weight: 500;
+  list-style: none;
+}
+.cajon__faceta summary::-webkit-details-marker {
+  display: none;
+}
+/* Flecha propia, girada cuando esta abierto: el triangulo por defecto no se
+   puede estilar de forma consistente entre navegadores. */
+.cajon__faceta summary::before {
+  content: "›";
+  display: inline-block;
+  width: 1rem;
+  font-size: 1.1rem;
+  color: var(--color-texto-tenue);
+  transition: transform var(--duration-fast) var(--ease-out-expo);
+}
+.cajon__faceta[open] summary::before {
+  transform: rotate(90deg);
+}
+.cajon__faceta summary:focus-visible {
+  outline: 2px solid var(--color-interfaz);
+  outline-offset: -2px;
+}
+
+.cajon__marca {
+  margin-left: auto;
+  background: var(--color-interfaz);
+  color: var(--color-fondo);
+  border-radius: 999px;
+  min-width: 1.5rem;
+  padding: 0.05rem 0.45rem;
+  text-align: center;
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cajon__opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0 0 0.9rem 1rem;
+}
+
+.cajon__opciones--lista {
+  max-height: 18rem;
+  overflow-y: auto;
+  padding-left: 0;
+}
+
+.cajon__opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  /* objetivo tactil: la etiqueta entera es clicable, no solo la casilla */
+  padding: 0.6rem 0.3rem;
+  border-radius: calc(var(--radio) / 2);
+  cursor: pointer;
+}
+.cajon__opcion:hover {
+  background: var(--color-superficie-alta);
+}
+.cajon__opcion input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-interfaz);
+  flex-shrink: 0;
+}
+/* Los nombres de tema y de obra son largos: que envuelvan, nunca que
+   empujen el ancho del cajon. */
+.cajon__opcion span {
+  overflow-wrap: anywhere;
+}
+
+.cajon__combo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 0 0.9rem;
+}
+
+.cajon__busqueda {
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radio);
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font: inherit;
+}
+.cajon__busqueda:focus-visible {
+  outline: 2px solid var(--color-interfaz);
+  outline-offset: 1px;
+}
+
+.cajon__combo .opcion-combo {
+  padding: 0.6rem 0.4rem;
+  overflow-wrap: anywhere;
+}
+
+.cajon__pie {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.75rem 1.1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+}
+
+.cajon__pie .faceta {
+  min-height: 2.75rem;
+  padding-inline: 0.9rem;
+}
+.cajon__pie .faceta:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.cajon__aplicar {
+  flex: 1;
+  cursor: pointer;
+  min-height: 2.75rem;
+  border: none;
+  border-radius: var(--radio);
+  /* Violeta de interfaz: esto es cromo, no un dato. El rojo queda reservado
+     para lo prioritario (T6, Las Glosas, lo recien publicado). */
+  background: var(--color-interfaz);
+  color: var(--color-fondo);
+  font: inherit;
+  font-weight: 600;
+}
+.cajon__aplicar:focus-visible {
+  outline: 2px solid var(--color-texto);
+  outline-offset: 2px;
+}
