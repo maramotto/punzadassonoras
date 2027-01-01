@@ -6,12 +6,13 @@ import MatrizAutorEpisodio from "../components/MatrizAutorEpisodio.tsx";
 import MatrizTemasGrafico from "../components/MatrizTemasGrafico.tsx";
 import RankingAutores from "../components/RankingAutores.tsx";
 import AreaPorTipo from "../components/AreaPorTipo.tsx";
+import Pulso from "../components/Pulso.tsx";
 import TablaCondicional from "../components/TablaCondicional.tsx";
 ---
 
 <Base
   titulo="Explorar"
-  descripcion="Los gráficos de Punzadas Sonoras: matriz de temas, ranking de autorías, matriz de autoría, grafo de obras en diálogo y área por tipo, todos contra la misma barra de filtros."
+  descripcion="Los gráficos de Punzadas Sonoras: matriz de temas, ranking de autorías, matriz de autoría, grafo de obras en diálogo, pulso por minuto y área por tipo, todos contra la misma barra de filtros."
 >
   <div class="zona-titulo">
     <div class="envoltura" style="padding-block: 1.25rem 0.75rem;">
@@ -27,6 +28,7 @@ import TablaCondicional from "../components/TablaCondicional.tsx";
     <RankingAutores client:visible />
     <MatrizAutorEpisodio client:visible />
     <GrafoDialogo client:only="react" />
+    <Pulso client:visible />
     <AreaPorTipo client:visible />
 
     <h2 style="margin-top: 2rem;">Todas las menciones</h2>
