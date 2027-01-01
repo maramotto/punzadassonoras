@@ -156,6 +156,20 @@ h1, h2, h3 {
   font-family: "Syne", "DM Sans", system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.01em;
+  /* Red de seguridad para cadenas que no tienen donde partir -titulos de obra
+     largos, slugs-: evita que una sola palabra saque scroll horizontal a toda
+     la pagina. No deberia entrar en juego en los titulos normales, de eso se
+     encarga el tamano fluido de abajo. */
+  overflow-wrap: anywhere;
+}
+
+/* El h1 no tenia tamano propio: se quedaba en el 2em por defecto del
+   navegador, que no se adapta. A 320px "Sobre universopunzadas" medía 282px
+   en una caja de 280 y la marca se partia por la mitad en tres lineas. Con
+   este clamp cabe entera desde 320px y sigue creciendo en pantalla ancha. */
+h1 {
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
+  line-height: 1.15;
 }
 
 a {
@@ -364,6 +378,112 @@ summary:focus-visible {
 }
 .punto-tono[data-tono="ambivalente"] {
   background: linear-gradient(90deg, var(--color-punto) 50%, transparent 50%); /* medio relleno */
+}
+
+/* --- Regleta del episodio ------------------------------------------------ */
+/* Una calle por tono. El tono no puede depender del color solo, y a la
+   densidad real de este archivo (mediana 49 marcas por episodio, 96 en el
+   peor, 4x13) no cabe la forma de .punto-tono: toca una marca cada 3.5px a
+   340px de ancho. El canal redundante es la POSICION -cada tono en su
+   calle-, que sobrevive a 3px y ademas agrupa: se ve de un vistazo si un
+   episodio concentra lo critico. La forma canonica vive en la leyenda. */
+
+.regleta-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.regleta {
+  position: relative;
+  width: 100%;
+  height: calc(var(--calles, 4) * 0.85rem);
+  background: var(--color-superficie-alta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+/* Raya guia de cada calle: un pelo, para que se lea la separacion sin
+   competir con las marcas. */
+.regleta__calle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  top: calc((var(--calle) + 1) * (100% / var(--calles, 4)));
+  background: var(--color-borde);
+  opacity: 0.5;
+}
+.regleta__calle:last-of-type {
+  display: none; /* la ultima raya coincidiria con el borde inferior */
+}
+
+.regleta__marca {
+  all: unset;
+  cursor: pointer;
+  position: absolute;
+  width: 3px;
+  height: calc(100% / var(--calles, 4) - 0.2rem);
+  top: calc(var(--calle) * (100% / var(--calles, 4)) + 0.1rem);
+  background: var(--color-marca);
+  border-radius: 1px;
+}
+
+/* La chincheta aparece donde cabe: al apuntar o enfocar una marca concreta,
+   no las 96 a la vez. */
+.regleta__marca:hover,
+.regleta__marca:focus-visible {
+  width: 7px;
+  margin-left: -2px;
+  border-radius: 999px;
+  z-index: 2;
+  box-shadow: 0 0 0 2px var(--color-fondo), 0 0 0 3px var(--color-marca);
+}
+.regleta__marca:focus-visible {
+  outline: 2px solid var(--color-interfaz);
+  outline-offset: 2px;
+}
+
+.regleta--compacta {
+  height: 0.75rem;
+}
+.regleta__marca--muda {
+  position: absolute;
+  top: 0.15rem;
+  bottom: 0.15rem;
+  width: 2px;
+  height: auto;
+  background: var(--color-texto-tenue);
+  opacity: 0.7;
+}
+
+.regleta__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8em;
+  color: var(--color-texto-tenue);
+}
+.regleta__leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.regleta__aviso {
+  font-size: 0.75em;
+  color: var(--color-texto-tenue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .regleta__marca {
+    transition: width var(--duration-fast) var(--ease-out-expo);
+  }
 }
 
 /* --- Tarjetas de grafico (Paso 5) --------------------------------------- */
