@@ -288,9 +288,13 @@ cuando toque explotar las transcripciones. No está hecho.
   aparecen ambas como 1x05 en los títulos originales del podcast. **Decisión (2026-08-03):**
   `06_unificar.py` las renumera por orden cronológico a **1x06** y **1x07** (constante
   `GLOSAS_RENUM`), y deja constancia del título original en `notas_episodio`. Con eso la serie
-  queda consecutiva de 1x01 a 1x09. La numeración de las Glosas la confirman las propias
+  queda consecutiva. La numeración de las Glosas la confirman las propias
   descripciones: Nefando dice «primer episodio» y La cronología del agua dice «cuarto episodio»,
   y ambas cuadran con el orden por fecha.
+- **Las Glosas son 13, de 1x01 a 1x13** (última: «Historias de amor», Julia Kristeva,
+  2026-12-17). Esta nota decía «de 1x01 a 1x09» y se quedó desfasada al añadir 1x10–1x13;
+  corregido el 2027-01-01 contra `podcast-data/extraccion/` y `web/public/data/index.json`.
+  Al tocar cifras de Las Glosas, cuéntalas de ahí y no de esta lista.
 - **Fecha del 3x05**: YouTube dice 2023-11-08 y el feed 2023-11-09. Se usa la del feed, que es
   la que llevan las transcripciones (constante `FECHA_FIX` en `06_unificar.py`).
 - **Huecos de contenido**: 3x06, 3x07 y el especial «Fuego» no tienen bibliografía en la
