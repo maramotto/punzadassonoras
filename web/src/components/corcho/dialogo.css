@@ -1,0 +1,116 @@
+/* Obras en dialogo, como tableros navegables.
+ *
+ * Sustituye al lienzo de fuerza de sigma.js. No hay posiciones que calcular:
+ * el tablero es una ficha central y sus vecinas debajo, asi que todo es flujo
+ * normal y se adapta solo al ancho. Eso es justo lo que un canvas no hacia. */
+
+.dialogo__grupos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-block: 0.75rem 0.5rem;
+}
+
+.dialogo__grupo {
+  font-variant-numeric: tabular-nums;
+  min-height: 2rem;
+}
+
+/* El tamano del grupo, en pequeno junto a su numero. */
+.dialogo__grupo-n {
+  color: var(--color-texto-tenue);
+  font-size: 0.85em;
+}
+.dialogo__grupo[aria-pressed="true"] .dialogo__grupo-n {
+  color: inherit;
+  opacity: 0.75;
+}
+
+.dialogo__situacion {
+  margin-block: 0 0.75rem;
+}
+
+.dialogo__tablero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1rem 0.5rem 1.25rem;
+  background: var(--color-superficie-alta);
+  border-radius: var(--radio);
+}
+
+/* La ficha central manda sobre las vecinas por tamano, no por color: el papel
+   es el mismo en las dos. */
+.dialogo__tablero > .ficha-corcho {
+  max-width: min(32rem, 100%);
+  width: 100%;
+}
+
+.dialogo__ficha-obra {
+  font-size: 0.85em;
+  margin-top: 0.25rem;
+}
+
+.dialogo__vecinas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  width: 100%;
+  max-width: min(48rem, 100%);
+}
+
+/* El boton solo aporta el gesto; el aspecto lo pone la ficha que envuelve. */
+.dialogo__vecina {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.dialogo__vecina:hover .ficha-corcho,
+.dialogo__vecina:focus-visible .ficha-corcho {
+  rotate: 0deg;
+  translate: 0 -2px;
+}
+.dialogo__vecina:focus-visible {
+  outline: 2px solid var(--color-interfaz);
+  outline-offset: 3px;
+  border-radius: var(--radio);
+}
+
+.dialogo__resto {
+  margin-top: 1rem;
+}
+
+.dialogo__saltos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+/* Los titulos de obra son largos; en estrecho se recortan en vez de estirar
+   la fila y sacar scroll horizontal a la pagina. */
+.dialogo__saltos .faceta {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .dialogo__vecinas {
+    grid-template-columns: 1fr;
+  }
+  .dialogo__tablero {
+    padding-inline: 0.35rem;
+  }
+}
