@@ -4,7 +4,7 @@ import { useStore } from "@nanostores/react";
 import { etiquetaTemporada, filtrarIndices, filtro$ } from "../lib/store";
 import { cargarIndex } from "../lib/datos";
 import { slugObra } from "../lib/slugs";
-import "./corcho/franja.css";
+import "./corcho/chips-temporada.css";
 import { comoTablaPorDefecto, CONSULTA_MOVIL } from "../lib/movil";
 import { ETIQUETA_OTROS, plegarTipos } from "../lib/tipos-plegado";
 import type { Index } from "../lib/tipos";

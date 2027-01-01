@@ -1,6 +1,6 @@
 /* Pulso: en que minuto del episodio se cita, temporada a temporada.
  *
- * Un carril por agrupacion (ocho, las mismas que la matriz y la franja) y,
+ * Un carril por agrupacion (ocho, las mismas que la matriz) y,
  * dentro, las menciones colocadas por su minuto. No es una dispersion de
  * 6.218 puntos sueltos: en un movil eso es intocable y se vuelve una mancha.
  * Los puntos se agrupan en casillas de dos minutos y se apilan hacia arriba,

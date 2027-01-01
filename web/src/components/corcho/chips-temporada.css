@@ -1,0 +1,16 @@
+/* Chips para moverse entre temporadas cuando un grafico solo puede ensenar
+   una cada vez. Agregar por temporada es lo que hace que estos graficos
+   quepan en un movil: sin eso, el area por tipo son ocho temporadas x cinco
+   tipos, cuarenta tramos de tres pixeles. */
+.area-tipo__temporadas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.area-tipo__temporadas .faceta[aria-pressed="true"] {
+  background: var(--color-interfaz);
+  border-color: var(--color-interfaz);
+  color: var(--color-fondo);
+}

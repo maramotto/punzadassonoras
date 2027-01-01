@@ -9,7 +9,7 @@ import type { Index } from "../lib/tipos";
 import "./corcho/pulso.css";
 
 /** Los grupos que el archivo esta produciendo ahora mismo, marcados en rojo
- * igual que en la matriz y la franja. */
+ * igual que en la matriz. */
 const GRUPOS_AL_DIA = new Set(["6", "Glosas"]);
 
 /** Ancho de cada carril en minutos. Con 90 minutos de escala salen 45
